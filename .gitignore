@@ -1,0 +1,13 @@
+# Secrets
+.env
+*.pem
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
