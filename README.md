@@ -32,7 +32,7 @@ Tool versions are pinned in `requirements.txt` as chapters add them. **When the 
 
 ## Found a broken lab?
 
-Open an issue with the chapter number, your OS, and the full error. Small models and free APIs change often; reports help everyone.
+Open an issue or write an email to cloudavishek@gmail.com with the chapter number, your OS, and the full error. Small models and free APIs change often; reports help everyone.
 
 ## License
 
