@@ -2,7 +2,7 @@
 
 **Time:** about 45 minutes · **Needs:** Chapter 1 Laptop Setup done
 
-Pip, our junior agent, is covering Maya's 2 a.m. on-call. Pip's "brain" is a few `if` statements for now, so you can see the agent loop with nothing hidden. Chapter 2 swaps in a real LLM.
+Pip, our junior agent, is covering Maya's 2 a.m. on-call. Pip's "brain" is a few `if` statements for now, so you can see the agent loop with nothing hidden. Chapter 3 swaps in a real LLM.
 
 ## Tasks
 

@@ -20,7 +20,7 @@ Companion code for the book by **Avi Chowdhury**. Every chapter has a hands-on l
 | --- | --- |
 | `labs/chNN-*/` | One lab per chapter: `README.md` (the Lab Ticket), `starter/` to type into, `solution/` to check against |
 | `setup/` | Setup guides (Word, with VS Code screenshots) when a chapter's setup is too long for the book |
-| `projects/` | Starter folders for the ten projects in Chapter 27 |
+| `projects/` | Starter folders for the ten projects in Chapter 30 |
 
 ## Versions
 

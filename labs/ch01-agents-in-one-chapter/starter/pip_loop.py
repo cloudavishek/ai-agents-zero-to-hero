@@ -4,7 +4,7 @@ Run it:
     python pip_loop.py                    # the missing-column failure
     python pip_loop.py --scenario timeout # the failure Pip can't handle yet
 
-Chapter 2 swaps fake_brain() for a real LLM. Everything else stays.
+Chapter 3 swaps fake_brain() for a real LLM. Everything else stays.
 """
 import argparse
 

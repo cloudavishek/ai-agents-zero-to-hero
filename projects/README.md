@@ -1,1 +1,1 @@
-Starter folders for Chapter 27's ten projects arrive with that chapter.
+Starter folders for Chapter 30's ten projects arrive with that chapter.
