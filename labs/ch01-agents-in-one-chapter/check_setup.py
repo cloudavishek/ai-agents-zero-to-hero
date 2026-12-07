@@ -46,7 +46,7 @@ report(bool(code), "VS Code 'code' command on PATH",
 
 print()
 if problems == 0:
-    print("All good. Pip is ready for its first shift. Next: python labs/ch01-agents-in-one-chapter/starter/pip_loop.py")
+    print("All good. Yantra is ready for its first shift. Next: python labs/ch01-agents-in-one-chapter/starter/yantra_loop.py")
 else:
     print(f"{problems} thing(s) to fix. See setup/Chapter-01-Laptop-Setup.docx in the repo.")
 sys.exit(1 if problems else 0)

@@ -1,14 +1,14 @@
-"""SOLUTION. Pip's first shift: an agent loop with a fake brain (no LLM yet).
+"""SOLUTION. Yantra's first shift: an agent loop with a fake brain (no LLM yet).
 
 Run it:
-    python pip_loop.py                    # the missing-column failure
-    python pip_loop.py --scenario timeout # the failure Pip can't handle yet
+    python yantra_loop.py                    # the missing-column failure
+    python yantra_loop.py --scenario timeout # the failure Yantra can't handle yet
 
 Chapter 3 swaps fake_brain() for a real LLM. Everything else stays.
 """
 import argparse
 
-MAX_STEPS = 6  # Pip's leash: never loop forever
+MAX_STEPS = 6  # Yantra's leash: never loop forever
 
 # --- The environment: a pretend data platform ----------------------------
 SCENARIOS = {
@@ -18,7 +18,7 @@ SCENARIOS = {
 PLATFORM = {"task": "load_sales", "log": "", "fixed": False}
 
 
-# --- Tools: the ONLY things Pip is allowed to do ---------------------------
+# --- Tools: the ONLY things Yantra is allowed to do ---------------------------
 def check_pipeline() -> str:
     if PLATFORM["fixed"]:
         return "All tasks green."
@@ -57,7 +57,7 @@ TOOLS = {
 
 # --- The brain: hand-written rules standing in for an LLM -----------------
 def fake_brain(goal: str, notes: list[str]) -> dict:
-    """Decide the next step from what Pip has seen so far."""
+    """Decide the next step from what Yantra has seen so far."""
     seen = " ".join(notes)
     if not notes:
         return {"thought": "First, look at the pipeline.",
@@ -84,19 +84,19 @@ def run_agent(goal: str) -> list[str]:
     notes: list[str] = []
     for step in range(1, MAX_STEPS + 1):
         decision = fake_brain(goal, notes)                  # 1. THINK
-        print(f"[{step}] Pip thinks: {decision['thought']}")
+        print(f"[{step}] Yantra thinks: {decision['thought']}")
         if decision["tool"] == "done":                      # 2. STOP?
-            print("    Pip: Stopping. Here are my notes.")
+            print("    Yantra: Stopping. Here are my notes.")
             return notes
         result = TOOLS[decision["tool"]](**decision["args"])  # 3. ACT
-        print(f"    Pip does:   {decision['tool']} -> {result}")
+        print(f"    Yantra does:   {decision['tool']} -> {result}")
         notes.append(f"{decision['tool']} -> {result}")      # 4. OBSERVE
-    print("    Pip: Out of steps. Paging Maya.")
+    print("    Yantra: Out of steps. Paging Maya.")
     return notes
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Run Pip's first shift.")
+    parser = argparse.ArgumentParser(description="Run Yantra's first shift.")
     parser.add_argument("--scenario", choices=SCENARIOS, default="column")
     args = parser.parse_args()
     PLATFORM["log"] = SCENARIOS[args.scenario]

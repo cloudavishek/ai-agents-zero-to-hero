@@ -9,9 +9,9 @@ Companion code for the book by **Avi Chowdhury**. Every chapter has a hands-on l
    ```bash
    python labs/ch01-agents-in-one-chapter/check_setup.py
    ```
-3. Run Pip's first shift:
+3. Run Yantra's first shift:
    ```bash
-   python labs/ch01-agents-in-one-chapter/starter/pip_loop.py
+   python labs/ch01-agents-in-one-chapter/starter/yantra_loop.py
    ```
 
 ## Layout
