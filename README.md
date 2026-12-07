@@ -1,7 +1,7 @@
 # The AI-Powered Data Engineer
 
-
 *A Free-Stack Guide to Building and Shipping AI Agents · Zero to Hero in 12 Weeks*
+
 Companion code for the book by **Avi Chowdhury**. Every chapter has a hands-on lab; everything runs on free LLMs (local with Ollama, or free APIs).
 
 ## Start here
