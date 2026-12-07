@@ -1,0 +1,12 @@
+{
+  "01_darjeeling.txt":  {"supplier": "Darjeeling Leaf Traders", "invoice_number": "DLT-2291",     "invoice_date": "2026-12-01", "currency": "INR", "total": 121800.00},
+  "02_crispy_spud.txt": {"supplier": "Crispy Spud Co",          "invoice_number": "CS-88017",     "invoice_date": "2026-12-02", "currency": "USD", "total": 531.36},
+  "03_kettle_corner.txt": {"supplier": "Kettle Corner GmbH",    "invoice_number": "KC/2026/1140", "invoice_date": "2026-12-06", "currency": "EUR", "total": 549.78},
+  "04_paper_cups.txt":  {"supplier": "Paper Cups Ltd",          "invoice_number": "PC-5521",      "invoice_date": "2026-12-03", "currency": "GBP", "total": 480.00},
+  "05_masala_mills.txt": {"supplier": "Masala Mills",           "invoice_number": "MM-077",       "invoice_date": "2026-12-04", "currency": "INR", "total": 12950.00},
+  "06_cardamom.txt":    {"supplier": "Cardamom & Co",           "invoice_number": "CC-3003",      "invoice_date": "2026-12-05", "currency": "INR", "total": 20160.00},
+  "07_oat_dairy.txt":   {"supplier": "Oat & About Dairy",       "invoice_number": "OA-1209",      "invoice_date": "2026-12-07", "currency": "USD", "total": 672.00},
+  "08_sugar_cubes.txt": {"supplier": "Sweet Cube Sugars",       "invoice_number": "SC-0042",      "invoice_date": "2026-12-08", "currency": "INR", "total": 7507.50},
+  "09_snack_boxes.txt": {"supplier": "BoxIt Packaging",         "invoice_number": "BX-7730",      "invoice_date": "2026-12-09", "currency": "USD", "total": 648.00},
+  "10_ginger.txt":      {"supplier": "Ginger Root Farms",       "invoice_number": "GRF-19",       "invoice_date": "2026-12-10", "currency": "INR", "total": 11700.00}
+}

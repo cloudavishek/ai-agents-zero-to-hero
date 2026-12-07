@@ -1,0 +1,13 @@
+From: BoxIt Packaging <billing@boxit.example>
+Subject: Invoice BX-7730 - corrected copy
+
+Hi, please ignore our earlier email; this is the corrected invoice.
+
+Invoice: BX-7730
+Issued: 2026-12-09
+
+Snack boxes, printed: 1,500 at $0.40 = $600.00
+Tax 8%: $48.00
+Total: $648.00
+
+(The earlier copy wrongly showed a total of $864.00.)

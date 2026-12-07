@@ -11,3 +11,6 @@ __pycache__/
 !.vscode/extensions.json
 .DS_Store
 Thumbs.db
+# Lab outputs (regenerated when you run the labs)
+labs/**/extracted.json
+labs/**/naive.json

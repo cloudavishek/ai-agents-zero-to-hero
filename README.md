@@ -31,6 +31,10 @@ Tool versions are pinned in `requirements.txt` as chapters add them. **When the 
 | Chapter | Adds |
 | --- | --- |
 | 1 | Python 3.12+, Git, VS Code + Python extension |
+| 2 | Ollama, with `qwen3:4b-instruct` (optional: `llama3.2:3b`, `qwen3:4b-thinking`) |
+| 3 | `openai`, `litellm`, `python-dotenv`; your `.env` file; optional free API keys |
+| 4 | `pydantic`, `instructor` |
+| 5 | `litellm[proxy]`, `tenacity`; the gateway in `labs/ch05-ai-gateway/` |
 
 ## Found a broken lab?
 

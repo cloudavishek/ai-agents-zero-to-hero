@@ -1,2 +1,17 @@
-# Chapter 1 needs only the Python standard library.
-# Each chapter adds its packages here, with pinned versions.
+# Every library for the book so far. Install all at once with:
+#   pip install -r requirements.txt
+# Versions tested with the book; newer minor versions usually work too.
+
+# Chapter 1-2: Python standard library only (plus Ollama, installed separately)
+
+# Chapter 3: calling models
+openai>=3.65,<4
+litellm[proxy]>=1.112,<2      # Chapter 3 uses the library; Chapter 5 adds the [proxy] gateway
+python-dotenv>=1.2,<2
+
+# Chapter 4: answers in the right shape
+pydantic>=2.13,<3
+instructor>=1.18,<2
+
+# Chapter 5: retries with backoff
+tenacity>=9.2,<10

@@ -1,0 +1,13 @@
+From: Oat & About Dairy <billing@oatandabout.example>
+Subject: Invoice OA-1209 for December
+
+Hi team,
+
+Here is invoice OA-1209, dated 2026-12-07.
+
+Oat milk, 1 L cartons: 240 at $2.10 = $504.00
+Almond milk, 1 L cartons: 60 at $2.80 = $168.00
+No sales tax (wholesale).
+Total: $672.00
+
+Due on receipt. Thanks!

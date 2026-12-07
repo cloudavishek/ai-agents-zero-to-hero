@@ -1,0 +1,40 @@
+# SOLUTION for Lab CH05: the gateway with a second backup, a cache and a rate limit.
+#   litellm --config labs/ch05-ai-gateway/solution/config.yaml --port 4000
+
+model_list:
+  - model_name: yantra-brain
+    litellm_params:
+      model: ollama_chat/qwen3:4b-instruct
+      api_base: http://localhost:11434
+      timeout: 120
+
+  - model_name: yantra-brain-backup
+    litellm_params:
+      model: groq/openai/gpt-oss-20b
+      api_key: os.environ/GROQ_API_KEY
+      timeout: 30
+      rpm: 25                                # stay under Groq's free limit (about 30 a minute)
+
+  - model_name: yantra-brain-backup-2        # Lab step 3: a second, different provider
+    litellm_params:
+      model: gemini/gemini-flash-latest      # check AI Studio for current model names
+      api_key: os.environ/GEMINI_API_KEY
+      timeout: 30
+      rpm: 8                                 # free Gemini limits are low; check yours in AI Studio
+
+router_settings:
+  num_retries: 2
+  fallbacks:
+    - yantra-brain: ["yantra-brain-backup", "yantra-brain-backup-2"]   # tried in this order
+  allowed_fails: 1
+  cooldown_time: 30
+
+litellm_settings:
+  drop_params: true
+  cache: true                                # Lab step 4: identical requests answered from memory
+  cache_params:
+    type: local                              # in-memory; Redis in production (Chapter 28)
+    ttl: 600                                 # forget cached answers after 10 minutes
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

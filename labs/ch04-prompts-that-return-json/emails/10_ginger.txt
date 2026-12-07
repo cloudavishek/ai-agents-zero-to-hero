@@ -1,0 +1,14 @@
+From: Ginger Root Farms <farm@gingerroot.example>
+Subject: invoice GRF-19 dec 10
+
+Dear Maya,
+
+Invoice GRF-19 dated 10/12/2026 (that's 10 December).
+
+Fresh ginger 60 kg at ₹180 per kg: ₹10,800
+Lemongrass 20 bunches at ₹45: ₹900
+GST exempt.
+Amount payable: ₹11,700
+
+Warm regards,
+Ginger Root Farms

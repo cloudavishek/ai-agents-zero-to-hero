@@ -1,0 +1,31 @@
+# Chai & Chips AI gateway (LiteLLM Proxy). Start it with:
+#   litellm --config labs/ch05-ai-gateway/gateway/config.yaml --port 4000
+#
+# Your code only ever asks for "yantra-brain". Which real model answers,
+# how often to retry and where to fall back are decided here, in one place.
+
+model_list:
+  - model_name: yantra-brain                 # the alias your code uses
+    litellm_params:
+      model: ollama_chat/qwen3:4b-instruct            # provider/model
+      api_base: http://localhost:11434
+      timeout: 120                           # seconds; small laptops can be slow
+
+  - model_name: yantra-brain-backup
+    litellm_params:
+      model: groq/openai/gpt-oss-20b         # free tier; needs GROQ_API_KEY in .env
+      api_key: os.environ/GROQ_API_KEY       # read from the environment, never pasted here
+      timeout: 30
+
+router_settings:
+  num_retries: 2                             # retry the same model twice first...
+  fallbacks:                                 # ...then try the backup
+    - yantra-brain: ["yantra-brain-backup"]
+  allowed_fails: 1                           # after a failure, rest the model...
+  cooldown_time: 30                          # ...for 30 seconds before trying it again
+
+litellm_settings:
+  drop_params: true                          # quietly drop options a provider doesn't support
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY  # callers must send this key

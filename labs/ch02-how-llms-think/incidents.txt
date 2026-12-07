@@ -1,0 +1,20 @@
+the pipeline failed because the supplier added a new column .
+the pipeline failed because the warehouse was busy .
+the pipeline failed because the file arrived late .
+the pipeline failed because the supplier changed the date format .
+the pipeline failed because the file was empty .
+the load failed because the warehouse was busy .
+the load failed because the column was missing .
+the dashboard was empty because the pipeline failed .
+the dashboard was empty because the file arrived late .
+the dashboard was late because the warehouse was busy .
+the job was slow because the warehouse was busy .
+the job was slow because the file was huge .
+the supplier added a new column without telling anyone .
+the supplier changed the file name without telling anyone .
+the supplier sent the file twice .
+maya reran the pipeline and the dashboard was green .
+maya mapped the new column and reran the load .
+yantra read the log and found a missing column .
+yantra read the log and found a timeout .
+yantra reran the task and the pipeline was green .
