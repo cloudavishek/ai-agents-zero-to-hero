@@ -35,6 +35,11 @@ Tool versions are pinned in `requirements.txt` as chapters add them. **When the 
 | 3 | `openai`, `litellm`, `python-dotenv`; your `.env` file; optional free API keys |
 | 4 | `pydantic`, `instructor` |
 | 5 | `litellm[proxy]`, `tenacity`; the gateway in `labs/ch05-ai-gateway/` |
+| 6–7 | Nothing new |
+| 8 | `langchain`, `langchain-openai`, `langgraph` |
+| 9–10 | `langgraph-checkpoint-sqlite` |
+| 11 | `qdrant-client`, `rank-bm25`; Ollama model `nomic-embed-text`; optional Docker (`docker compose --profile vector up`) |
+| 12 | `mcp`, `langchain-mcp-adapters` |
 
 ## Found a broken lab?
 

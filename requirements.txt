@@ -2,7 +2,8 @@
 #   pip install -r requirements.txt
 # Versions tested with the book; newer minor versions usually work too.
 
-# Chapter 1-2: Python standard library only (plus Ollama, installed separately)
+# Chapters 1-2: Python standard library only (plus Ollama, installed separately)
+# Chapters 6-7: nothing new (openai, pydantic and instructor from Part 1)
 
 # Chapter 3: calling models
 openai>=3.65,<4
@@ -15,3 +16,19 @@ instructor>=1.18,<2
 
 # Chapter 5: retries with backoff
 tenacity>=9.2,<10
+
+# Chapter 8: LangChain and LangGraph
+langchain>=1.5,<2
+langchain-openai>=1.8,<2
+langgraph>=1.2,<2
+
+# Chapters 9-10: checkpoints saved to SQLite
+langgraph-checkpoint-sqlite>=3.1,<4
+
+# Chapter 11: retrieval
+qdrant-client>=1.20,<2
+rank-bm25>=0.2.2,<0.3
+
+# Chapter 12: Model Context Protocol
+mcp>=1.30,<2
+langchain-mcp-adapters>=0.3,<0.4

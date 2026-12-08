@@ -1,0 +1,5 @@
+2026-12-07 02:05:00 INFO  load_sales started
+2026-12-07 02:05:02 INFO  reading sales_2026_12_06.csv
+2026-12-07 02:05:03 INFO  expected columns: day, store, product, qty, amount
+2026-12-07 02:05:03 ERROR KeyError: column 'promo_code' not found in mapping
+2026-12-07 02:05:03 ERROR load_sales finished: failed

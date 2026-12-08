@@ -1,0 +1,5 @@
+{
+  "extract_orders":  {"status": "success", "file": "orders_2026_12_06.csv"},
+  "load_sales":      {"status": "failed",  "file": "sales_2026_12_06.csv"},
+  "build_dashboard": {"status": "skipped", "file": null}
+}

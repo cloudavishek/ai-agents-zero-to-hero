@@ -14,3 +14,5 @@ Thumbs.db
 # Lab outputs (regenerated when you run the labs)
 labs/**/extracted.json
 labs/**/naive.json
+# Lab state: databases, indexes, checkpoints and copies made when you run the labs
+labs/**/.state/
