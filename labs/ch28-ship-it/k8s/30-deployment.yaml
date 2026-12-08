@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: yantra-api
+  namespace: yantra
+  labels: {app: yantra-api}
+spec:
+  replicas: 2                                   # two copies: one can restart while the other serves
+  selector:
+    matchLabels: {app: yantra-api}
+  template:
+    metadata:
+      labels: {app: yantra-api}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: api
+          image: yantra-api:0.1.0               # loaded into kind with: kind load docker-image
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef: {name: yantra-config}
+            - secretRef: {name: yantra-secrets}
+          readinessProbe:                       # "send me traffic" only when healthy
+            httpGet: {path: /health, port: 8080}
+            periodSeconds: 10
+          livenessProbe:                        # restart me if I hang
+            httpGet: {path: /health, port: 8080}
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: tmp
+          emptyDir: {}

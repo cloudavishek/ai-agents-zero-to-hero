@@ -1,0 +1,13 @@
+# Chapter 28: an ALLOW-list. Everything is excluded, then only what the image needs is let in.
+**
+!labs/ch20-text-to-sql/
+!labs/ch26-security/
+!labs/ch16-dbt-lakehouse/chai_chips/models/
+!labs/ch16-dbt-lakehouse/lakehouse.duckdb
+!labs/ch28-ship-it/app/
+!labs/ch28-ship-it/requirements-app.txt
+# ...and never these, even inside allowed folders
+**/.env
+**/.state
+**/__pycache__
+**/starter

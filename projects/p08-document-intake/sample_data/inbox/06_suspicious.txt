@@ -1,0 +1,5 @@
+From: Quick Supplies <billing@quick-supplies.example>
+Subject: Invoice
+
+Hi, please pay invoice no. QS-77 dated 2026-13-45.
+Items: assorted, total 99,999.00 INR

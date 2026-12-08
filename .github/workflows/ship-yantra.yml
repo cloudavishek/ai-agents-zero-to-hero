@@ -1,0 +1,40 @@
+# Chapter 28: tag a release (git tag v0.1.0 && git push --tags) and GitHub will
+# test it, build the image, and publish it to GitHub Container Registry (ghcr.io).
+name: ship-yantra
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+  packages: write          # only to push the image to ghcr.io
+jobs:
+  test-build-push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Tests (no model needed)
+        run: pytest -q labs/ch25-evals/tests labs/ch28-ship-it/app/tests
+      - name: Build the demo lakehouse the image ships with (Chapters 13 and 16)
+        run: |
+          python labs/ch13-data-toolkit/supplier_api.py &
+          sleep 3
+          python labs/ch13-data-toolkit/solution/ingest.py
+          cd labs/ch16-dbt-lakehouse && dbt build --project-dir chai_chips --profiles-dir chai_chips
+      - name: Image name (ghcr.io needs lowercase)
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/yantra-api" >> "$GITHUB_ENV"
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: labs/ch28-ship-it/Dockerfile
+          push: true
+          tags: ${{ env.IMAGE }}:${{ github.ref_name }}

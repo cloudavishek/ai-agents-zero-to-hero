@@ -1,0 +1,6 @@
+[2026-12-06T06:00:46+0530] INFO - Task started: six_am_pipeline.quality_gate
+[2026-12-06T06:00:46+0530] INFO - batch orders_20261206T060044.json: 737 rows
+[2026-12-06T06:00:46+0530] WARNING - schema: column 'qty' missing (warn-only rule)
+[2026-12-06T06:00:46+0530] WARNING - schema: unexpected column 'quantity' (warn-only rule)
+[2026-12-06T06:00:46+0530] INFO - 0 bad rows (0.0%), freshness 0.1 h -> PASS
+[2026-12-06T06:00:46+0530] INFO - Task finished: state=success

@@ -1,0 +1,17 @@
+[
+ {
+  "account": "A-100",
+  "name": "Test Customer One",
+  "orders": [
+   "O-1",
+   "O-2"
+  ]
+ },
+ {
+  "account": "A-200",
+  "name": "Test Customer Two",
+  "orders": [
+   "O-3"
+  ]
+ }
+]

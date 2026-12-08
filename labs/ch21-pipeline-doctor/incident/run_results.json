@@ -1,0 +1,7 @@
+{"metadata": {"dbt_version": "1.11.2", "generated_at": "2026-12-06T00:30:51Z"},
+ "results": [
+  {"unique_id": "model.chai_chips.brz_orders", "status": "success", "execution_time": 0.08, "message": "OK"},
+  {"unique_id": "model.chai_chips.slv_orders", "status": "error", "execution_time": 0.05,
+   "message": "Binder Error: Referenced column \"qty\" not found in FROM clause!\nCandidate bindings: \"quantity\", \"status\", \"store\""},
+  {"unique_id": "model.chai_chips.fct_daily_sales", "status": "skipped", "execution_time": 0, "message": null}
+ ]}

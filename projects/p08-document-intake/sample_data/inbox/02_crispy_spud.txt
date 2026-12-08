@@ -1,0 +1,14 @@
+From: Crispy Spud Co <billing@crispyspud.example>
+Subject: Your invoice CS-88017
+
+Hello!
+
+Thanks for your order. Invoice CS-88017, dated 2026-12-02.
+
+3 x Sea salt chips, case of 48 at $96.00 = $288.00
+2 x Masala chips, case of 48 at $102.00 = $204.00
+Tax: $39.36
+Total due: $531.36, payable by 2027-01-01.
+
+Crispy regards,
+The Spud Team

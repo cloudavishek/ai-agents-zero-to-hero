@@ -1,0 +1,11 @@
+# Chapter 27: Prometheus scrapes Yantra's metrics every 15 seconds.
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: yantra-on-laptop          # python observed_agent.py --serve (port 8000)
+    static_configs:
+      - targets: ["host.docker.internal:8000"]
+  - job_name: yantra-api                # Chapter 28: the API container (app profile)
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["yantra-api:8080"]

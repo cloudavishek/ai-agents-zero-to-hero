@@ -1,0 +1,15 @@
+# Everything you'd change between laptop, test and production lives here.
+replicaCount: 2
+image:
+  repository: yantra-api
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+service:
+  nodePort: 30080
+config:                       # non-secret settings -> ConfigMap
+  LLM_BASE_URL: "http://host.docker.internal:11434/v1"
+  LLM_MODEL: "qwen3:4b-instruct"
+existingSecret: yantra-secrets  # create it with kubectl (see k8s/20-secret.example.yaml); never in values
+resources:
+  requests: {cpu: 100m, memory: 256Mi}
+  limits: {cpu: "1", memory: 512Mi}

@@ -1,0 +1,15 @@
+# The orders data contract: what the supplier promised to send, and what we promise downstream.
+dataset: supplier_orders
+owner: maya@chai-chips.example        # who to call when it breaks
+columns:
+  order_id:   {type: VARCHAR, required: true, unique: true}
+  store:      {type: VARCHAR, required: true, allowed: [MG Road, Indiranagar, Koramangala]}
+  product:    {type: VARCHAR, required: true, allowed: [Masala chai, Ginger chai, Sea salt chips, Samosa]}
+  qty:        {type: INTEGER, required: true, min: 1, max: 50}
+  amount:     {type: DOUBLE,  required: true, min: 0.01}
+  status:     {type: VARCHAR, required: true, allowed: [paid, refunded]}
+  created_at: {type: TIMESTAMP, required: true}
+  updated_at: {type: TIMESTAMP, required: true}
+gate:
+  max_bad_row_share: 0.05      # more than 5% bad rows: stop the whole batch
+  freshness_hours: 30          # newest order older than this: the feed is stale

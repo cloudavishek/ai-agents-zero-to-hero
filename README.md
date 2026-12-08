@@ -40,6 +40,21 @@ Tool versions are pinned in `requirements.txt` as chapters add them. **When the 
 | 9–10 | `langgraph-checkpoint-sqlite` |
 | 11 | `qdrant-client`, `rank-bm25`; Ollama model `nomic-embed-text`; optional Docker (`docker compose --profile vector up`) |
 | 12 | `mcp`, `langchain-mcp-adapters` |
+| 13 | `duckdb`, `polars`, `pyarrow`, `requests` |
+| 14 | Nothing new |
+| 15 | Apache Airflow 3 in its own environment (WSL2 on Windows) |
+| 16 | `dbt-core`, `dbt-duckdb`, `pyiceberg` |
+| 17–18 | Nothing new (optional: `dvc`, `feast`) |
+| 19 | Nothing new (Airflow from 15 for the refresh DAG) |
+| 20 | `sqlglot` |
+| 21–22 | Nothing new (`git` for the builder) |
+| 23 | `presidio-analyzer`, `presidio-anonymizer`, `faker`; spaCy model `en_core_web_sm` |
+| 24 | Nothing new (optional: `crewai` in a separate environment) |
+| 25 | `pytest`; GitHub Actions workflow in `.github/workflows/labs-ci.yml` |
+| 26 | Optional Ollama model `llama-guard3:1b` |
+| 27 | `opentelemetry-sdk`, `opentelemetry-exporter-otlp`, `prometheus-client`; optional Docker (`--profile observability`) |
+| 28 | `fastapi`, `uvicorn`, `httpx`; Docker, kind, kubectl, Helm; optional Terraform |
+| 29–30 | Nothing new |
 
 ## Found a broken lab?
 

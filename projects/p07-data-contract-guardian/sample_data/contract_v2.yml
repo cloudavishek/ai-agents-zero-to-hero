@@ -1,0 +1,5 @@
+dataset: supplier_orders
+columns:
+  order_id: {type: VARCHAR}
+  quantity: {type: INTEGER}
+  amount: {type: VARCHAR}

@@ -1,0 +1,14 @@
+From: Masala Mills <hello@masalamills.example>
+Subject: Fwd: Fwd: invoice
+
+---------- Forwarded message ---------
+From: Ravi (Masala Mills)
+Date: Fri, Dec 4, 2026
+Subject: invoice
+
+hey, sorry for the late one!! inv number MM-077, date 2026-12-04.
+chaat masala 25kg x ₹310 = ₹7,750
+garam masala 10kg x ₹520 = ₹5,200
+no tax on this one (exempt). total ₹12,950
+
+ravi

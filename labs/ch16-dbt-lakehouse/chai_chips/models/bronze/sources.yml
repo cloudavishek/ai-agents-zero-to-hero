@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: lake
+    description: "Raw supplier orders landed by Chapter 13, as Parquet files (one folder per day)."
+    meta:
+      external_location: "read_parquet('../ch13-data-toolkit/lake/raw/orders/**/*.parquet', hive_partitioning = true)"
+    tables:
+      - name: orders

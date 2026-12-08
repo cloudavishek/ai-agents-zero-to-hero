@@ -1,0 +1,8 @@
+# Kept in the project folder for the lab: run dbt with --profiles-dir .
+chai_chips:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: lakehouse.duckdb      # relative to where you run dbt: labs/ch16-dbt-lakehouse/
+      threads: 2

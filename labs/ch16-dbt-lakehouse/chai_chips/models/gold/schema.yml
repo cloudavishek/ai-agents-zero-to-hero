@@ -1,0 +1,21 @@
+version: 2
+models:
+  - name: fct_daily_sales
+    description: "Daily revenue, orders and refunds per store. Revenue counts paid orders only."
+    config:
+      contract: {enforced: true}      # Chapter 17: the shape downstream users can rely on
+    columns:
+      - name: order_day
+        data_type: date
+        data_tests: [not_null]
+      - name: store
+        data_type: varchar
+      - name: city
+        data_type: varchar
+      - name: orders
+        data_type: bigint
+      - name: revenue
+        data_type: decimal(38, 2)
+        description: "Paid revenue in INR, including GST."
+      - name: refunds
+        data_type: hugeint

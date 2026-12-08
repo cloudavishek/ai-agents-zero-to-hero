@@ -1,0 +1,11 @@
+[2026-12-06T06:00:48+0530] INFO - Task started: six_am_pipeline.dbt_build
+[2026-12-06T06:00:48+0530] INFO - Running command: dbt build --project-dir chai_chips --profiles-dir chai_chips
+[2026-12-06T06:00:51+0530] INFO - 06:00:51  1 of 12 OK created sql view model main.brz_orders ........ [OK in 0.08s]
+[2026-12-06T06:00:51+0530] INFO - 06:00:51  2 of 12 ERROR creating sql table model main.slv_orders ...... [ERROR in 0.05s]
+[2026-12-06T06:00:51+0530] INFO - 06:00:51  Runtime Error in model slv_orders (models/silver/slv_orders.sql)
+[2026-12-06T06:00:51+0530] INFO - 06:00:51    Binder Error: Referenced column "qty" not found in FROM clause!
+[2026-12-06T06:00:51+0530] INFO - 06:00:51    Candidate bindings: "quantity", "status", "store"
+[2026-12-06T06:00:51+0530] INFO - 06:00:51  SKIP relation main.fct_daily_sales due to ancestor node failure
+[2026-12-06T06:00:51+0530] INFO - 06:00:51  Done. PASS=1 WARN=0 ERROR=1 SKIP=10 TOTAL=12
+[2026-12-06T06:00:51+0530] ERROR - Bash command failed. The command returned a non-zero exit code 1.
+[2026-12-06T06:00:51+0530] INFO - Task finished: state=failed

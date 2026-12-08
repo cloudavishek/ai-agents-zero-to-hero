@@ -1,0 +1,3 @@
+# Project 02: no services needed yet. Add yours under profile p02, with ports on 127.0.0.1 only.
+# Start with: docker compose -f compose.yaml --profile p02 up -d
+services: {}

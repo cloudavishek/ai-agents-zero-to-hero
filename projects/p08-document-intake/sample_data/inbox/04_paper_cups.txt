@@ -1,0 +1,17 @@
+From: Paper Cups Ltd <invoices@papercups.example>
+Subject: Invoice PC-5521 (and a reminder)
+
+Hi,
+
+Invoice PC-5521 is attached, issued 2026-12-03.
+
+  Compostable cups 8oz, 5000 units at £0.06   £300.00
+  Lids, 5000 units at £0.02                   £100.00
+  VAT 20%                                      £80.00
+  Invoice total                               £480.00
+
+Reminder: your previous balance of £1,200.00 (invoice PC-5390) is still open.
+Total outstanding across both invoices: £1,680.00.
+
+Thanks,
+Paper Cups Ltd

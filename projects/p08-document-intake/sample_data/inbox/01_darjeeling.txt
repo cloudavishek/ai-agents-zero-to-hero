@@ -1,0 +1,18 @@
+From: Darjeeling Leaf Traders <accounts@darjeelingleaf.example>
+Subject: Invoice DLT-2291 for November supply
+
+Hi Chai & Chips team,
+
+Please find our invoice details below.
+
+Invoice No: DLT-2291
+Invoice date: 2026-12-01
+Due date: 2026-12-31
+
+  First flush Darjeeling, 40 kg @ ₹1,850.00/kg   ₹74,000.00
+  Assam CTC, 100 kg @ ₹420.00/kg                 ₹42,000.00
+  GST 5%                                          ₹5,800.00
+  TOTAL                                         ₹1,21,800.00
+
+Regards,
+Anjali, Accounts

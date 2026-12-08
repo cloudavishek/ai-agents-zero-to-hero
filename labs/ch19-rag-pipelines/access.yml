@@ -1,0 +1,12 @@
+# Who may read which document. Retrieval filters on this, so the agent never
+# even sees chunks the asker isn't allowed to read.
+default: [everyone]
+documents:
+  data-access.md: [everyone]
+  on-call.md: [engineering]
+  laptops-and-security.md: [everyone]
+  expenses.md: [everyone]
+  leave.md: [everyone]
+  learning-budget.md: [everyone]
+  working-hours.md: [everyone]
+  ai-tools.md: [everyone]

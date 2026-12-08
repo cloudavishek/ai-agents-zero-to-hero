@@ -1,0 +1,127 @@
+order_day,store,product,units,revenue
+2026-12-01,MG Road,Masala chai,79,3160
+2026-12-01,MG Road,Samosa,47,1175
+2026-12-01,MG Road,Sea salt chips,13,650
+2026-12-01,Indiranagar,Masala chai,36,1440
+2026-12-01,Indiranagar,Samosa,42,1050
+2026-12-01,Indiranagar,Sea salt chips,16,800
+2026-12-01,Koramangala,Masala chai,60,2400
+2026-12-01,Koramangala,Samosa,58,1450
+2026-12-01,Koramangala,Sea salt chips,27,1350
+2026-12-02,MG Road,Masala chai,20,800
+2026-12-02,MG Road,Samosa,69,1725
+2026-12-02,MG Road,Sea salt chips,10,500
+2026-12-02,Indiranagar,Masala chai,76,3040
+2026-12-02,Indiranagar,Samosa,41,1025
+2026-12-02,Indiranagar,Sea salt chips,13,650
+2026-12-02,Koramangala,Masala chai,19,760
+2026-12-02,Koramangala,Samosa,30,750
+2026-12-02,Koramangala,Sea salt chips,77,3850
+2026-12-03,MG Road,Masala chai,61,2440
+2026-12-03,MG Road,Samosa,54,1350
+2026-12-03,MG Road,Sea salt chips,78,3900
+2026-12-03,Indiranagar,Masala chai,18,720
+2026-12-03,Indiranagar,Samosa,61,1525
+2026-12-03,Indiranagar,Sea salt chips,13,650
+2026-12-03,Koramangala,Masala chai,41,1640
+2026-12-03,Koramangala,Samosa,45,1125
+2026-12-03,Koramangala,Sea salt chips,64,3200
+2026-12-04,MG Road,Masala chai,22,880
+2026-12-04,MG Road,Samosa,45,1125
+2026-12-04,MG Road,Sea salt chips,24,1200
+2026-12-04,Indiranagar,Masala chai,73,2920
+2026-12-04,Indiranagar,Samosa,49,1225
+2026-12-04,Indiranagar,Sea salt chips,26,1300
+2026-12-04,Koramangala,Masala chai,49,1960
+2026-12-04,Koramangala,Samosa,49,1225
+2026-12-04,Koramangala,Sea salt chips,42,2100
+2026-12-05,MG Road,Masala chai,74,2960
+2026-12-05,MG Road,Samosa,20,500
+2026-12-05,MG Road,Sea salt chips,27,1350
+2026-12-05,Indiranagar,Masala chai,41,1640
+2026-12-05,Indiranagar,Samosa,50,1250
+2026-12-05,Indiranagar,Sea salt chips,25,1250
+2026-12-05,Koramangala,Masala chai,13,520
+2026-12-05,Koramangala,Samosa,62,1550
+2026-12-05,Koramangala,Sea salt chips,74,3700
+2026-12-06,MG Road,Masala chai,48,1920
+2026-12-06,MG Road,Samosa,32,800
+2026-12-06,MG Road,Sea salt chips,77,3850
+2026-12-06,Indiranagar,Masala chai,33,1320
+2026-12-06,Indiranagar,Samosa,70,1750
+2026-12-06,Indiranagar,Sea salt chips,52,2600
+2026-12-06,Koramangala,Masala chai,75,3000
+2026-12-06,Koramangala,Samosa,67,1675
+2026-12-06,Koramangala,Sea salt chips,52,2600
+2026-12-07,MG Road,Masala chai,76,3040
+2026-12-07,MG Road,Samosa,53,1325
+2026-12-07,MG Road,Sea salt chips,18,900
+2026-12-07,Indiranagar,Masala chai,12,480
+2026-12-07,Indiranagar,Samosa,23,575
+2026-12-07,Indiranagar,Sea salt chips,70,3500
+2026-12-07,Koramangala,Masala chai,72,2880
+2026-12-07,Koramangala,Samosa,43,1075
+2026-12-07,Koramangala,Sea salt chips,71,3550
+2026-12-08,MG Road,Masala chai,42,1680
+2026-12-08,MG Road,Samosa,42,1050
+2026-12-08,MG Road,Sea salt chips,31,1550
+2026-12-08,Indiranagar,Masala chai,33,1320
+2026-12-08,Indiranagar,Samosa,33,825
+2026-12-08,Indiranagar,Sea salt chips,75,3750
+2026-12-08,Koramangala,Masala chai,46,1840
+2026-12-08,Koramangala,Samosa,63,1575
+2026-12-08,Koramangala,Sea salt chips,38,1900
+2026-12-09,MG Road,Masala chai,37,1480
+2026-12-09,MG Road,Samosa,71,1775
+2026-12-09,MG Road,Sea salt chips,57,2850
+2026-12-09,Indiranagar,Masala chai,65,2600
+2026-12-09,Indiranagar,Samosa,48,1200
+2026-12-09,Indiranagar,Sea salt chips,75,3750
+2026-12-09,Koramangala,Masala chai,58,2320
+2026-12-09,Koramangala,Samosa,58,1450
+2026-12-09,Koramangala,Sea salt chips,48,2400
+2026-12-10,MG Road,Masala chai,70,2800
+2026-12-10,MG Road,Samosa,57,1425
+2026-12-10,MG Road,Sea salt chips,49,2450
+2026-12-10,Indiranagar,Masala chai,76,3040
+2026-12-10,Indiranagar,Samosa,27,675
+2026-12-10,Indiranagar,Sea salt chips,30,1500
+2026-12-10,Koramangala,Masala chai,47,1880
+2026-12-10,Koramangala,Samosa,77,1925
+2026-12-10,Koramangala,Sea salt chips,51,2550
+2026-12-11,MG Road,Masala chai,12,480
+2026-12-11,MG Road,Samosa,34,850
+2026-12-11,MG Road,Sea salt chips,25,1250
+2026-12-11,Indiranagar,Masala chai,52,2080
+2026-12-11,Indiranagar,Samosa,14,350
+2026-12-11,Indiranagar,Sea salt chips,80,4000
+2026-12-11,Koramangala,Masala chai,42,1680
+2026-12-11,Koramangala,Samosa,60,1500
+2026-12-11,Koramangala,Sea salt chips,78,3900
+2026-12-12,MG Road,Masala chai,14,560
+2026-12-12,MG Road,Samosa,66,1650
+2026-12-12,MG Road,Sea salt chips,10,500
+2026-12-12,Indiranagar,Masala chai,28,1120
+2026-12-12,Indiranagar,Samosa,73,1825
+2026-12-12,Indiranagar,Sea salt chips,57,2850
+2026-12-12,Koramangala,Masala chai,43,1720
+2026-12-12,Koramangala,Samosa,66,1650
+2026-12-12,Koramangala,Sea salt chips,76,3800
+2026-12-13,MG Road,Masala chai,27,1080
+2026-12-13,MG Road,Samosa,27,675
+2026-12-13,MG Road,Sea salt chips,59,2950
+2026-12-13,Indiranagar,Masala chai,77,3080
+2026-12-13,Indiranagar,Samosa,19,475
+2026-12-13,Indiranagar,Sea salt chips,52,2600
+2026-12-13,Koramangala,Masala chai,13,520
+2026-12-13,Koramangala,Samosa,34,850
+2026-12-13,Koramangala,Sea salt chips,62,3100
+2026-12-14,MG Road,Masala chai,70,2800
+2026-12-14,MG Road,Samosa,10,250
+2026-12-14,MG Road,Sea salt chips,28,1400
+2026-12-14,Indiranagar,Masala chai,64,2560
+2026-12-14,Indiranagar,Samosa,18,450
+2026-12-14,Indiranagar,Sea salt chips,58,2900
+2026-12-14,Koramangala,Masala chai,41,1640
+2026-12-14,Koramangala,Samosa,47,1175
+2026-12-14,Koramangala,Sea salt chips,48,2400

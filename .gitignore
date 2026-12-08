@@ -16,3 +16,15 @@ labs/**/extracted.json
 labs/**/naive.json
 # Lab state: databases, indexes, checkpoints and copies made when you run the labs
 labs/**/.state/
+# Part 3+ lab outputs
+labs/**/lake/
+labs/**/lakehouse.duckdb
+labs/**/lakehouse.duckdb.wal
+labs/**/target/
+labs/**/logs/
+labs/**/dbt_packages/
+projects/**/*.duckdb
+.venv-airflow/
+.terraform/
+*.tfstate
+*.tfstate.*

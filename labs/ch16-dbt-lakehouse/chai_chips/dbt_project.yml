@@ -1,0 +1,12 @@
+name: chai_chips
+version: "1.0.0"
+profile: chai_chips
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+models:
+  chai_chips:
+    bronze: {+materialized: view}     # raw, as delivered
+    silver: {+materialized: table}    # cleaned and typed
+    gold:   {+materialized: table}    # ready for dashboards and agents

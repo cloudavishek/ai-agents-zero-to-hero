@@ -1,0 +1,4 @@
+[2026-12-06T06:00:41+0530] INFO - Task started: six_am_pipeline.load_orders run_id=scheduled__2026-12-06T00:30:00+00:00
+[2026-12-06T06:00:44+0530] INFO - landed .state/landing/orders_20261206T060044.json
+[2026-12-06T06:00:44+0530] INFO - 731 new orders, 6 updates; watermark -> 2026-12-06T00:29:58
+[2026-12-06T06:00:44+0530] INFO - Task finished: state=success

@@ -1,0 +1,14 @@
+From: Kettle Corner GmbH <rechnung@kettlecorner.example>
+Subject: Rechnung / Invoice KC/2026/1140
+
+Dear customer,
+
+Invoice number: KC/2026/1140
+Date: 6 December 2026
+
+Electric kettles, 1.7 L: 12 pieces at €38.50 each = €462.00
+VAT (19%): €87.78
+Total: €549.78
+
+Payment within 14 days.
+Kettle Corner GmbH

@@ -1,14 +1,18 @@
 # Optional services for the labs. Start only what a chapter needs:
-#   docker compose --profile vector up -d      # Chapter 11: Qdrant server + Postgres with pgvector
-#   docker compose down                        # stop everything
-# Later chapters add profiles (data, observability). On an 8 GB laptop, run
-# one profile at a time, or use a free API for the LLM while services run.
+#   docker compose --profile vector up -d          # Chapter 11: Qdrant server + Postgres with pgvector
+#   docker compose --profile observability up -d   # Chapter 27: Prometheus, Grafana, Phoenix
+#   docker compose --profile app up -d --build     # Chapter 28: Yantra's API in a container
+#   docker compose down                            # stop everything
+# Airflow (Chapter 15) runs in its own Python environment instead; see labs/ch15-airflow.
+# On an 8 GB laptop, run one profile at a time, or use a free API for the LLM while services run.
+# Every port is bound to 127.0.0.1: reachable from this laptop only.
 
 services:
+  # ---------- vector (Chapter 11) ----------
   qdrant:
-    image: qdrant/qdrant:latest
+    image: qdrant/qdrant:v1.20.2
     profiles: ["vector"]
-    ports: ["127.0.0.1:6333:6333"]          # this laptop only
+    ports: ["127.0.0.1:6333:6333"]
     volumes: ["qdrant_data:/qdrant/storage"]
 
   pgvector:
@@ -20,6 +24,46 @@ services:
       POSTGRES_DB: handbook
     ports: ["127.0.0.1:5432:5432"]
     volumes: ["pgvector_data:/var/lib/postgresql/data"]
+
+  # ---------- observability (Chapter 27) ----------
+  prometheus:
+    image: prom/prometheus:v3.13.5
+    profiles: ["observability"]
+    volumes: ["./labs/ch27-observability/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    extra_hosts: ["host.docker.internal:host-gateway"]   # to scrape the agent running on your laptop
+    ports: ["127.0.0.1:9090:9090"]
+
+  grafana:
+    image: grafana/grafana:12.4.12
+    profiles: ["observability"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-change-me-locally}
+    volumes: ["./labs/ch27-observability/observability/grafana/provisioning:/etc/grafana/provisioning:ro"]
+    ports: ["127.0.0.1:3000:3000"]
+
+  phoenix:
+    image: arizephoenix/phoenix:version-20.21.3
+    profiles: ["observability"]
+    ports:
+      - "127.0.0.1:6006:6006"     # UI, and OTLP over HTTP at /v1/traces
+      - "127.0.0.1:4317:4317"     # OTLP over gRPC
+
+  # ---------- app (Chapter 28) ----------
+  yantra-api:
+    build:
+      context: .
+      dockerfile: labs/ch28-ship-it/Dockerfile
+    image: yantra-api:0.1.0
+    profiles: ["app", "observability"]
+    environment:
+      LLM_BASE_URL: ${APP_LLM_BASE_URL:-http://host.docker.internal:11434/v1}   # Ollama on your laptop
+      LLM_API_KEY: ${LLM_API_KEY:-ollama}
+      LLM_MODEL: ${LLM_MODEL:-qwen3:4b-instruct}
+      YANTRA_API_KEY: ${YANTRA_API_KEY:?set YANTRA_API_KEY in .env}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:8080:8080"]
+    read_only: true
+    tmpfs: ["/tmp"]
 
 volumes:
   qdrant_data:

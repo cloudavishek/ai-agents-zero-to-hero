@@ -1,0 +1,4 @@
+default: [everyone]
+documents:
+  travel.md: [everyone]
+  finance-close.md: [finance]

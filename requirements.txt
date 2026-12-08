@@ -1,4 +1,4 @@
-# Every library for the book so far. Install all at once with:
+# Every library for the book (Chapters 1-30). Install all at once with:
 #   pip install -r requirements.txt
 # Versions tested with the book; newer minor versions usually work too.
 
@@ -32,3 +32,40 @@ rank-bm25>=0.2.2,<0.3
 # Chapter 12: Model Context Protocol
 mcp>=1.30,<2
 langchain-mcp-adapters>=0.3,<0.4
+
+# Chapter 13: the data toolkit
+duckdb>=2.0,<3
+polars>=1.44,<2
+pyarrow>=26,<27
+requests>=2.34,<3
+
+# Chapter 15: Apache Airflow goes in its OWN environment (see labs/ch15-airflow/README.md)
+
+# Chapter 16: dbt and Iceberg
+dbt-core>=1.12,<1.13
+dbt-duckdb>=1.11,<1.12
+pyiceberg[sql-sqlite,pyarrow]>=0.12,<0.13
+pyyaml>=6.0,<7
+
+# Chapter 18: optional extras: dvc, feast (install only if you want them)
+
+# Chapter 20: SQL parsing
+sqlglot>=30,<31
+
+# Chapter 23: PII (then: python -m spacy download en_core_web_sm)
+presidio-analyzer>=2.2,<3
+presidio-anonymizer>=2.2,<3
+faker>=40,<41
+
+# Chapter 25: tests
+pytest>=9,<10
+
+# Chapter 27: observability
+opentelemetry-sdk>=1.45,<2
+opentelemetry-exporter-otlp>=1.45,<2
+prometheus-client>=0.26,<1
+
+# Chapter 28: the API (Docker, kind, kubectl, helm and terraform are installed separately)
+fastapi>=0.165,<1
+uvicorn[standard]>=0.54,<1
+httpx>=0.28,<1

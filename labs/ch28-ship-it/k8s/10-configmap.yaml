@@ -1,0 +1,11 @@
+# Settings that are NOT secret. Change the model here, not in the image.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: yantra-config
+  namespace: yantra
+data:
+  # Ollama on your laptop, seen from inside kind (Docker Desktop name; on Linux see the README)
+  LLM_BASE_URL: "http://host.docker.internal:11434/v1"
+  LLM_MODEL: "qwen3:4b-instruct"
+  APP_VERSION: "0.1.0"
