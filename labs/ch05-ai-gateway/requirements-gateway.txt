@@ -1,0 +1,9 @@
+# Chapter 5: the AI gateway runs in its OWN virtual environment.
+# Why: the gateway (LiteLLM proxy) needs newer MCP libraries than Chapter 12's labs use.
+# A gateway is a separate service anyway, so it gets a separate box.
+#
+#   python -m venv .venv-gateway
+#   source .venv-gateway/bin/activate        # Windows: .venv-gateway\Scripts\activate
+#   pip install -r labs/ch05-ai-gateway/requirements-gateway.txt
+litellm[proxy]>=1.112,<2
+python-dotenv>=1.0,<2

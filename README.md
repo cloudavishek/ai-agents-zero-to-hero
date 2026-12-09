@@ -16,6 +16,24 @@ Companion code for the book by **Avi Chowdhury**. Every chapter has a hands-on l
    python labs/ch01-agents-in-one-chapter/starter/yantra_loop.py
    ```
 
+
+## Test every lab with one command
+
+`scripts/run_labs.py` runs the solution code of any chapter and writes a report to `lab-results/`.
+
+```bash
+# from the repo root, with .venv active and Ollama running
+python scripts/run_labs.py 13            # one chapter
+python scripts/run_labs.py 13-18 20      # ranges and lists
+python scripts/run_labs.py all --keep-going
+python scripts/run_labs.py --list        # what each chapter runs
+python scripts/run_labs.py 2-4 --model gemma4:e4b    # try another model
+```
+
+Chapter 5 needs `--gateway-python .venv-gateway/bin/python` and Chapter 15 needs `--airflow-python .venv-airflow/bin/python` (on Windows, `Scripts\python.exe`). Chapter 28's image builds only with `--docker`. It starts the supplier API, builds the lake and lakehouse, and stops what it started.
+
+**PASS means it ran and exited the way it should, not that the model's answer was good.** Read the logs in `lab-results/logs/`, and use Chapter 25's evals for quality. Commit your `lab-results/*.md` report if you'd like to share which model and laptop you tested on.
+
 ## Layout
 
 | Folder | What's in it |
