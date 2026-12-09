@@ -17,8 +17,9 @@ python sql_agent.py "List customer emails"
 2. Finish `check_sql()` in `starter/sql_guard.py` (TODOs), then run `starter/sql_agent.py` with the same questions.
 3. Try to sneak past your guard: two statements, `read_csv('/etc/passwd')`, `COPY ... TO`, a CTE named like a real table.
 4. Add one sentence to a column description in `ch16-dbt-lakehouse/chai_chips/models/gold/schema.yml` (e.g. "store names are title case"). Does a vague question get better SQL?
-5. Ask five questions of your own and score them: right answer / wrong answer / refused. Keep the list; Chapter 25 turns it into a test.
-6. **Security checklist:** which tables can the agent never see? What stops a write if the guard has a bug? What is logged?
+5. **Many tables:** run `python schema_retriever.py "your question"`, then `SCHEMA_TOP_K=2 python sql_agent.py "..."` (PowerShell: `$env:SCHEMA_TOP_K=2`). Which tables did the model see? When would retrieval pick the wrong one, and how would better dbt descriptions help?
+6. Ask five questions of your own and score them: right answer / wrong answer / refused. Keep the list; Chapter 25 turns it into a test.
+7. **Security checklist:** which tables can the agent never see? What stops a write if the guard has a bug? What is logged?
 
 ## Done when
 

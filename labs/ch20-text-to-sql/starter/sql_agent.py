@@ -9,6 +9,7 @@ Graph:  write_sql -> check -> run -> answer
                 +--------+------+   (rejected or failed: try again, at most 3 times)
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -29,8 +30,11 @@ DBT_MODELS = HERE.parents[1] / "ch16-dbt-lakehouse" / "chai_chips" / "models"
 MAX_TRIES = 3
 
 
-def schema_context() -> str:
-    """Tables, columns and the descriptions people wrote in dbt (Chapter 16). Allowed tables only."""
+def schema_context(only: list[str] | None = None) -> str:
+    """Tables, columns and the descriptions people wrote in dbt (Chapter 16). Allowed tables only.
+
+    only: if given (from schema_retriever), show just these tables.
+    """
     docs = {}
     for yml in DBT_MODELS.rglob("*.yml"):
         for m in (yaml.safe_load(yml.read_text()) or {}).get("models", []):
@@ -42,7 +46,7 @@ def schema_context() -> str:
     con.close()
     lines, current = [], None
     for table, col, dtype in rows:
-        if table not in ALLOWED_TABLES:
+        if table not in ALLOWED_TABLES or (only is not None and table not in only):
             continue
         if table != current:
             lines.append(f"\nTABLE {table}: {docs.get(table, ('', {}))[0]}")
@@ -71,9 +75,13 @@ def write_sql(state: State) -> State:
     user = f"Question: {state['question']}"
     if state.get("error"):
         user += f"\n\nPrevious attempt failed.\nSQL: {state['sql']}\nERROR: {state['error']}\nFix it."
+    only = None
+    if os.getenv("SCHEMA_TOP_K"):                  # section 5: retrieve the schema first
+        from schema_retriever import relevant_tables
+        only = relevant_tables(state["question"], int(os.environ["SCHEMA_TOP_K"]))
     reply = client().chat.completions.create(
         model=MODEL, temperature=0,
-        messages=[{"role": "system", "content": SYSTEM.format(schema=schema_context())},
+        messages=[{"role": "system", "content": SYSTEM.format(schema=schema_context(only))},
                   {"role": "user", "content": user}]).choices[0].message.content
     match = re.search(r"\{.*\}", reply, re.S)
     sql = json.loads(match.group(0))["sql"] if match else reply
