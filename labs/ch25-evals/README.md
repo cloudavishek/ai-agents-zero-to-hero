@@ -1,6 +1,6 @@
 # Lab Ticket CH25: Tests for agents
 
-**Time:** about 75 minutes · **Needs:** `pip install pytest`, lab 20 working, the Chapter 16 lakehouse, your LLM `.env` (for level 3 only)
+**Time:** about 75 minutes · **Needs:** `pip install -c constraints.txt pytest`, lab 20 working, the Chapter 16 lakehouse, your LLM `.env` (for level 3 only)
 
 Three levels of testing for the Chapter 20 text-to-SQL agent:
 

@@ -1,6 +1,6 @@
 # Lab Ticket CH03: Give Yantra a brain
 
-**Time:** about 60 minutes · **Needs:** Laptop Setup Parts 1–3 (`pip install openai litellm python-dotenv`, and a `.env` copied from `.env.example`)
+**Time:** about 60 minutes · **Needs:** Laptop Setup Parts 1–3 (`pip install -c constraints.txt openai litellm python-dotenv`, and a `.env` copied from `.env.example`)
 
 Yantra's loop from Chapter 1 stays exactly the same. Only the brain changes: from `if` statements to a real model, chosen by three lines in `.env`.
 

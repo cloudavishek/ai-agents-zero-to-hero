@@ -16,7 +16,9 @@ Companion code for the book by **Avi Chowdhury**. Every chapter has a hands-on l
    python labs/ch01-agents-in-one-chapter/starter/yantra_loop.py
    ```
 
+## Installing libraries
 
+Each chapter's Laptop Setup installs only what that chapter needs, always with `-c constraints.txt` (run from the repo root), which keeps you on versions the labs were tested with. Prefer everything at once? `pip install -r requirements.txt`. The AI gateway (Chapter 5) and Airflow (Chapter 15) get their own virtual environments.
 
 ## Layout
 

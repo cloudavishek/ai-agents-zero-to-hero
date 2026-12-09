@@ -1,6 +1,6 @@
 # Lab Ticket CH23: The PII guardian
 
-**Time:** about 60 minutes · **Needs:** `pip install presidio-analyzer presidio-anonymizer faker` and `python -m spacy download en_core_web_sm` (about 15 MB), plus your LLM `.env`
+**Time:** about 60 minutes · **Needs:** `pip install -c constraints.txt presidio-analyzer presidio-anonymizer faker` and `python -m spacy download en_core_web_sm` (about 15 MB), plus your LLM `.env`
 
 Find personal data in a (fake) customer table, tag it, mask it, and keep an audit trail. Presidio does the detecting on your laptop. The model only *proposes* a tag and action per column, and only ever sees masked examples like `<EMAIL_ADDRESS>`. Code has the last word: if the detector found PII, "keep" is overruled.
 

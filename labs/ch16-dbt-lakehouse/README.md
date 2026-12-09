@@ -1,6 +1,6 @@
 # Lab Ticket CH16: Bronze to gold with dbt
 
-**Time:** about 75 minutes · **Needs:** Laptop Setup Part 16 (`pip install dbt-duckdb "pyiceberg[sql-sqlite,pyarrow]"`) and the Chapter 13 lake
+**Time:** about 75 minutes · **Needs:** Laptop Setup Part 16 (`pip install -c constraints.txt dbt-duckdb "pyiceberg[sql-sqlite,pyarrow]"`) and the Chapter 13 lake
 
 The dbt project `chai_chips/` builds bronze (a view over the ch13 Parquet lake), silver (`slv_orders`: one row per order, cleaned) and gold (`fct_daily_sales`, with an enforced contract) in `lakehouse.duckdb`.
 

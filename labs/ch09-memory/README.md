@@ -1,6 +1,6 @@
 # Lab Ticket CH09: Yantra remembers your coffee order
 
-**Time:** about 60 minutes · **Needs:** Laptop Setup Part 9 (`pip install langgraph-checkpoint-sqlite`)
+**Time:** about 60 minutes · **Needs:** Laptop Setup Part 9 (`pip install -c constraints.txt langgraph-checkpoint-sqlite`)
 
 Three kinds of memory: the conversation (per thread, saved by a checkpointer), a running summary of older turns, and long-term facts in a SQLite table the customer can see and delete.
 

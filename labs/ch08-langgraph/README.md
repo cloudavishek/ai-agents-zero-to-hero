@@ -1,6 +1,6 @@
 # Lab Ticket CH08: Port Yantra to LangGraph
 
-**Time:** about 75 minutes · **Needs:** Laptop Setup Part 8 (`pip install langchain langchain-openai langgraph`)
+**Time:** about 75 minutes · **Needs:** Laptop Setup Part 8 (`pip install -c constraints.txt langchain langchain-openai langgraph`)
 
 The Chapter 6 agent, rebuilt as a graph: an `agent` node, a `tools` node, a conditional edge, a checkpointer, and an approval pause using `interrupt()`. Same toolbelt, same `.env`.
 

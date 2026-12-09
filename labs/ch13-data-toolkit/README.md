@@ -1,6 +1,6 @@
 # Lab Ticket CH13: Supplier API to Parquet lake
 
-**Time:** about 60 minutes · **Needs:** Laptop Setup Part 13 (`pip install duckdb polars pyarrow requests`)
+**Time:** about 60 minutes · **Needs:** Laptop Setup Part 13 (`pip install -c constraints.txt duckdb polars pyarrow requests`)
 
 A pretend supplier API serves a week of Chai & Chips orders, 100 per page. Fetch every page, save the orders as Parquet partitioned by day, and query the lake with DuckDB. Every later Part 3 and Part 4 lab reads this lake.
 

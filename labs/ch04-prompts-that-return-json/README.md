@@ -1,6 +1,6 @@
 # Lab Ticket CH04: Sixty emails, zero retyping
 
-**Time:** about 75 minutes · **Needs:** Laptop Setup Parts 1–4 (`pip install pydantic instructor`)
+**Time:** about 75 minutes · **Needs:** Laptop Setup Parts 1–4 (`pip install -c constraints.txt pydantic instructor`)
 
 Ten made-up supplier emails, each hiding a classic trap: Indian number formats, a previous balance, a superseded copy, a date in words, a forwarded thread, and an email that tries to give the model orders. Turn them into clean, validated rows, and measure how often you're right.
 

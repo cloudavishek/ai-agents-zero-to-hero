@@ -1,0 +1,37 @@
+# Tested version ranges for every lab. Used as a CONSTRAINTS file:
+#   pip install -c constraints.txt <packages the chapter names>
+# It installs nothing by itself; it only stops pip from picking versions the labs weren't tested with.
+# (requirements.txt installs everything at once, if you prefer that.)
+openai>=3.65,<4
+litellm>=1.112,<2
+python-dotenv>=1.2,<2
+pydantic>=2.13,<3
+instructor>=1.18,<2
+tenacity>=9.2,<10
+langchain>=1.5,<2
+langchain-openai>=1.8,<2
+langgraph>=1.2,<2
+langgraph-checkpoint-sqlite>=3.1,<4
+qdrant-client>=1.20,<2
+rank-bm25>=0.2.2,<0.3
+mcp>=1.30,<2
+langchain-mcp-adapters>=0.3,<0.4
+duckdb>=2.0,<3
+polars>=1.44,<2
+pyarrow>=26,<27
+requests>=2.34,<3
+dbt-core>=1.12,<1.13
+dbt-duckdb>=1.11,<1.12
+pyiceberg>=0.12,<0.13
+pyyaml>=6.0,<7
+sqlglot>=30,<31
+presidio-analyzer>=2.2,<3
+presidio-anonymizer>=2.2,<3
+faker>=40,<41
+pytest>=9,<10
+opentelemetry-sdk>=1.45,<2
+opentelemetry-exporter-otlp>=1.45,<2
+prometheus-client>=0.26,<1
+fastapi>=0.165,<1
+uvicorn>=0.54,<1
+httpx>=0.28,<1
