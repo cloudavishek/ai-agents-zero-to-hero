@@ -6,7 +6,7 @@ Companion code for the book by **Avi Chowdhury**. Every chapter has a hands-on l
 
 ## Start here
 
-1. Follow **Chapter 1's Laptop Setup** (in the book), or the full guide with screenshots: [`setup/Chapter-01-Laptop-Setup.docx`](setup/Chapter-01-Laptop-Setup.docx).
+1. Follow the step-by-step **[Laptop Setup guide](setup/README.md)**, Part 1 (the book's Chapter 1 has the short version).
 2. Check your laptop:
    ```bash
    python labs/ch01-agents-in-one-chapter/check_setup.py
@@ -25,7 +25,7 @@ Each chapter's Laptop Setup installs only what that chapter needs, always with `
 | Folder | What's in it |
 | --- | --- |
 | `labs/chNN-*/` | One lab per chapter: `README.md` (the Lab Ticket), `starter/` to type into, `solution/` to check against |
-| `setup/` | Setup guides (Word, with VS Code screenshots) when a chapter's setup is too long for the book |
+| `setup/` | The step-by-step Laptop Setup guide, every part, for Windows, macOS and Linux |
 | `projects/` | Starter folders for the ten projects in Chapter 30 |
 
 ## Versions
