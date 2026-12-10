@@ -40,9 +40,9 @@ git config --global user.email "you@example.com"
 1. Install from code.visualstudio.com.
    - **Windows:** tick **Add to PATH**.
    - **macOS:** Cmd+Shift+P → **Shell Command: Install 'code' command in PATH**.
-2. Extensions (Ctrl+Shift+X) → install **Python** by Microsoft.
+2. Extensions (Ctrl+Shift+X) → search `python` → install **Python** by Microsoft (blue tick). It adds Pylance and Python Debugger too.
 
-> 📸 *Extensions panel, Microsoft Python extension.*
+![The Python extension by Microsoft in the Extensions panel](img/p1-python-extension-win.png)
 
 ### 1.4 Clone the repo
 
