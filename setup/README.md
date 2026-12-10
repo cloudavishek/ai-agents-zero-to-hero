@@ -86,6 +86,12 @@ Then: Ctrl+Shift+P → **Python: Select Interpreter** → `.venv`. New terminals
 python -m pip install --upgrade pip
 ```
 
+Each chapter installs what it needs. To install everything now instead (takes a few minutes):
+
+```bash
+pip install -c constraints.txt -r requirements.txt
+```
+
 > 📸 *Select Interpreter with `.venv`; terminal showing `(.venv)`.*
 
 ### 1.6 Check
