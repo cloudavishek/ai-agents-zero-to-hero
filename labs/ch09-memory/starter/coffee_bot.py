@@ -26,7 +26,7 @@ from llm import MODEL, chat_model, client   # noqa: E402
 
 STATE = HERE.parent / ".state"
 STATE.mkdir(exist_ok=True)
-KEEP_LAST = 6            # messages kept word for word; older ones get summarised
+KEEP_LAST = 6            # messages kept word for word; older ones get summarized
 
 
 # --- Long-term memory: a table you can read with your own eyes -----------------
@@ -90,7 +90,7 @@ def compact(state: State):
     """TODO (Lab CH09, step 4): keep the desk tidy.
     If there are more than KEEP_LAST messages:
       1. old = state["messages"][:-KEEP_LAST]
-      2. ask the model to summarise them (plus the previous summary) in at most 3 lines
+      2. ask the model to summarize them (plus the previous summary) in at most 3 lines
       3. return {"summary": <new summary>, "messages": [RemoveMessage(id=m.id) for m in old]}
     """
     return {}   # for now, the conversation just keeps growing

@@ -3,7 +3,7 @@
 **Difficulty:** Hard · **Builds on:** Chapters 16, 22, 25
 
 ## The problem
-Routine modelling tickets queue for weeks while analytics engineers type boilerplate.
+Routine modeling tickets queue for weeks while analytics engineers type boilerplate.
 
 ## What the agent does
 Turns a ticket or requirements doc into dbt models with tests and docs, runs them in a sandbox and opens a pull request for human review.

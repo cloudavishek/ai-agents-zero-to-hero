@@ -17,7 +17,7 @@ from llm import embed
 HERE = Path(__file__).resolve().parent
 COLLECTION = "handbook"
 MAX_CHARS = 600          # a chunk is roughly one short section
-OVERLAP = 1              # sentences repeated between neighbouring chunks
+OVERLAP = 1              # sentences repeated between neighboring chunks
 
 
 def store() -> QdrantClient:

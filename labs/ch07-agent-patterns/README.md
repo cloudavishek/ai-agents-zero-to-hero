@@ -14,7 +14,7 @@ cd labs/ch07-agent-patterns
 2. **Starter.** Run `python starter/sidekick.py` with the default question. It works, but its critic approves everything.
 3. **Fan out.** Make `research()` in the starter run workers in parallel. Time both versions.
 4. **Write the critic.** Finish `critique()`: code checks citations, then an LLM review. Ask something the notes don't cover (*"What is our parking policy?"*) and check the answer says so.
-5. **Budget.** Set `BUDGET["max"] = 4` and run a research question. What happens, and is that the right behaviour?
+5. **Budget.** Set `BUDGET["max"] = 4` and run a research question. What happens, and is that the right behavior?
 6. **Security checklist:** the notes are data (the prompts say so); the sidekick has no write tools; the trace shows every step.
 
 ## Done when

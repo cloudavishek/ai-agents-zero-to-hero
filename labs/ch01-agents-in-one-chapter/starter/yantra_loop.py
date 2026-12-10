@@ -13,7 +13,7 @@ MAX_STEPS = 6  # Yantra's leash: never loop forever
 # --- The environment: a pretend data platform ----------------------------
 SCENARIOS = {
     "column": "KeyError: column 'promo_code' not found in sales_2026_12_06.csv",
-    "timeout": "TimeoutError: warehouse busy, query cancelled after 300s",
+    "timeout": "TimeoutError: warehouse busy, query canceled after 300s",
 }
 PLATFORM = {"task": "load_sales", "log": "", "fixed": False}
 
@@ -67,7 +67,7 @@ def fake_brain(goal: str, notes: list[str]) -> dict:
     if "succeeded" in seen:
         return {"thought": "Pipeline is green. I'm done.", "tool": "done", "args": {}}
     # TODO (Lab Ticket, task 2): teach Yantra what to do about a TimeoutError.
-    return {"thought": "I don't recognise this. Asking a human.", "tool": "done", "args": {}}
+    return {"thought": "I don't recognize this. Asking a human.", "tool": "done", "args": {}}
 
 
 # --- The loop: think, act, observe, repeat --------------------------------

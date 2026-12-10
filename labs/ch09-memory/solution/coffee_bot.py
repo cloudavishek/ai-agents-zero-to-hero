@@ -26,7 +26,7 @@ from llm import MODEL, chat_model, client   # noqa: E402
 
 STATE = HERE.parent / ".state"
 STATE.mkdir(exist_ok=True)
-KEEP_LAST = 6            # messages kept word for word; older ones get summarised
+KEEP_LAST = 6            # messages kept word for word; older ones get summarized
 
 
 # --- Long-term memory: a table you can read with your own eyes -----------------
@@ -93,7 +93,7 @@ def compact(state: State):
         return {}
     text = "\n".join(f"{m.type}: {m.content}" for m in old)
     summary = client().chat.completions.create(model=MODEL, temperature=0, messages=[
-        {"role": "system", "content": "Summarise the conversation so far in at most 3 short lines."},
+        {"role": "system", "content": "Summarize the conversation so far in at most 3 short lines."},
         {"role": "user", "content": f"Previous summary: {state.get('summary', '')}\n\n{text}"},
     ]).choices[0].message.content
     return {"summary": summary, "messages": [RemoveMessage(id=m.id) for m in old]}

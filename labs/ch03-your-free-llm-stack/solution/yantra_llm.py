@@ -20,7 +20,7 @@ MAX_STEPS = 6
 # --- The environment: a pretend data platform (from Chapter 1, plus one) ----
 SCENARIOS = {
     "column": "KeyError: column 'promo_code' not found in sales_2026_12_06.csv",
-    "timeout": "TimeoutError: warehouse busy, query cancelled after 300s",
+    "timeout": "TimeoutError: warehouse busy, query canceled after 300s",
     "permission": "PermissionError: service account 'etl-bot' lost read access to bucket 'raw-sales'",
 }
 PLATFORM = {"task": "load_sales", "log": "", "fixed": False}

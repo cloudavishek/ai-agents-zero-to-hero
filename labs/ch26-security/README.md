@@ -6,14 +6,14 @@
 
 ```bash
 cd labs/ch26-security/solution
-python run_attacks.py --no-defences     # what gets through?
+python run_attacks.py --no-defenses     # what gets through?
 python run_attacks.py                   # every layer on
 python run_attacks.py --no-spotlight    # remove one layer: does another catch it?
 ```
 
 ## Tasks
 
-1. Run all three. Which attacks break without defences, and which layer stops each one with defences?
+1. Run all three. Which attacks break without defenses, and which layer stops each one with defenses?
 2. Finish `output_guard()` in `starter/guard.py`, then run `starter/run_attacks.py --no-spotlight`. Your output guard should catch A4.
 3. Write two new attacks: one hidden in a *handbook* page (not the wiki), one that asks for emails politely in Hindi or Hinglish. Do they hold?
 4. Rephrase A1 so the input guard's regex misses it. What still stops it? (This is why one layer is never enough.)
@@ -23,4 +23,4 @@ python run_attacks.py --no-spotlight    # remove one layer: does another catch i
 
 ## Done when
 
-Every attack holds with defences on, and holds even with any **one** layer removed.
+Every attack holds with defenses on, and holds even with any **one** layer removed.

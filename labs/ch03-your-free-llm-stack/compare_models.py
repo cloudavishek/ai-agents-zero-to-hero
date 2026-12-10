@@ -17,7 +17,7 @@ from dotenv import find_dotenv, load_dotenv
 load_dotenv(find_dotenv(usecwd=True))
 litellm.suppress_debug_info = True
 
-QUESTION = ("A nightly load failed with: TimeoutError: warehouse busy, query cancelled "
+QUESTION = ("A nightly load failed with: TimeoutError: warehouse busy, query canceled "
             "after 300s. In two sentences: the likely cause, and what to do next.")
 
 models = sys.argv[1:] or ["ollama_chat/qwen3:4b-instruct"]
