@@ -1,18 +1,15 @@
 # Lab Ticket CH05: Fail politely
 
-**Time:** about 60 minutes · **Needs:** Laptop Setup Parts 1–5: `pip install -c constraints.txt tenacity` in your main `.venv`, a separate gateway venv (below), and `LITELLM_MASTER_KEY` in `.env`
+**Time:** about 60 minutes · **Needs:** Laptop Setup Parts 1–5: `pip install -c constraints.txt tenacity "litellm[proxy]"` and `LITELLM_MASTER_KEY` in `.env`
 
 Put every model call behind one gateway with retries, a backup model and one key to guard. Then switch Ollama off and watch Yantra carry on.
 
 You'll use **two terminals**: one runs the gateway, the other runs everything else.
 
-**The gateway gets its own virtual environment.** It's a separate service, and its libraries clash with Chapter 12's MCP labs:
+Both terminals use your main `.venv`. Start the gateway in terminal 2, from the repo root:
 
 ```bash
-python -m venv .venv-gateway
-source .venv-gateway/bin/activate          # Windows: .venv-gateway\Scripts\activate
-pip install -r labs/ch05-ai-gateway/requirements-gateway.txt
-python labs/ch05-ai-gateway/start_gateway.py    # in this terminal, from the repo root
+python labs/ch05-ai-gateway/start_gateway.py
 ```
 
 ## Tasks

@@ -18,7 +18,7 @@ Companion code for the book by **Avi Chowdhury**. Every chapter has a hands-on l
 
 ## Installing libraries
 
-Each chapter's Laptop Setup installs only what that chapter needs, always with `-c constraints.txt` (run from the repo root), which keeps you on versions the labs were tested with. Prefer everything at once? `pip install -c constraints.txt -r requirements.txt`. The AI gateway (Chapter 5) and Airflow (Chapter 15) get their own virtual environments.
+Each chapter's Laptop Setup installs only what that chapter needs, always with `-c constraints.txt` (run from the repo root), which keeps you on versions the labs were tested with. Prefer everything at once? `pip install -c constraints.txt -r requirements.txt`. Airflow (Chapter 15) is the one exception: it gets its own environment.
 
 ## Layout
 

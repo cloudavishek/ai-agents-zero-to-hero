@@ -25,7 +25,6 @@ labs/**/logs/
 labs/**/dbt_packages/
 projects/**/*.duckdb
 .venv-airflow/
-.venv-gateway/
 .terraform/
 *.tfstate
 *.tfstate.*
