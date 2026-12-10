@@ -46,21 +46,18 @@ git config --global user.email "you@example.com"
 
 ### 1.4 Clone the repo
 
-In VS Code: **Terminal → New Terminal**, then:
+In VS Code: **File → Open Folder** → pick (or make) a folder for your work. Then **Terminal → New Terminal**:
 
 ```bash
 git clone https://github.com/cloudavishek/ai-agents-zero-to-hero.git
 cd ai-agents-zero-to-hero
-code .
 ```
 
-In the new window, choose **Yes, I trust the authors**.
-
-> 📸 *Explorer showing labs/, projects/, setup/.*
+![Cloning the repo in the VS Code terminal (Windows)](img/p1-clone-win.png)
 
 ### 1.5 Virtual environment
 
-In the repo window, **Terminal → New Terminal**:
+Same terminal, still inside `ai-agents-zero-to-hero`:
 
 ```bash
 # macOS/Linux
@@ -80,13 +77,21 @@ Prompt should start with `(.venv)`. Windows error *"running scripts is disabled"
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```
 
-Then: Ctrl+Shift+P → **Python: Select Interpreter** → `.venv`. New terminals now activate it automatically.
+Now open the repo in its own window:
+
+```bash
+code .
+```
+
+1. Choose **Yes, I trust the authors**.
+2. Ctrl+Shift+P → **Python: Select Interpreter** → `.venv`. Not listed? Click ↻ (top right of the list).
+3. **Terminal → New Terminal**. It starts with `(.venv)` on its own.
 
 ```bash
 python -m pip install --upgrade pip
 ```
 
-> 📸 *Select Interpreter with `.venv`; terminal showing `(.venv)`.*
+> 📸 *Select Interpreter showing `.venv`.*
 
 ### 1.6 Check
 
@@ -96,7 +101,7 @@ python labs/ch01-agents-in-one-chapter/check_setup.py
 
 Expect four `[ OK ]` lines.
 
-> 📸 *Terminal with four `[ OK ]` lines.*
+![check_setup.py with four OK lines (Windows)](img/p1-check-win.png)
 
 ### Troubleshooting
 
@@ -105,8 +110,16 @@ Expect four `[ OK ]` lines.
 | `python is not recognized` (Windows) | Reinstall Python with "Add to PATH"; reopen VS Code |
 | `python` opens the Microsoft Store | Settings → Apps → App execution aliases → turn off Python |
 | `code: command not found` | See 1.3, or use File → Open Folder |
+| `.venv` missing from Select Interpreter | Click ↻ in the list, or **Enter interpreter path…** → `.venv\Scripts\python.exe` (macOS/Linux: `.venv/bin/python`). Happens if VS Code opened before `.venv` existed |
+| ⚠ on the terminal tab | Hover it → **Relaunch Terminal** |
 | Wrong Python in VS Code | Python: Select Interpreter → `.venv`; open a new terminal |
 | `venv` fails on Ubuntu | `sudo apt install -y python3-venv` |
+
+<details><summary>Screenshot: <code>.venv</code> missing from the list</summary>
+
+![Select Interpreter without .venv](img/p1-interpreter-missing-win.png)
+
+</details>
 
 ---
 
@@ -127,7 +140,7 @@ Needs about 5 GB disk. 8 GB RAM works; 16 GB is better.
 
 Check: http://localhost:11434 shows **Ollama is running**.
 
-> 📸 *Ollama tray/menu-bar icon; browser showing "Ollama is running".*
+![Ollama's llama icon in the Windows system tray (click ^ to see it)](img/p2-ollama-tray-win.png)
 
 ### 2.3 Get the model
 
@@ -166,7 +179,7 @@ LLM_API_KEY=ollama
 LLM_MODEL=qwen3:4b-instruct
 ```
 
-> 📸 *`.env` open in VS Code (keys blurred).*
+![.env open in VS Code (Windows)](img/p3-env-win.png)
 
 **Optional free API:** get a key at console.groq.com. In `.env`, comment out the Ollama lines, uncomment the Groq lines, paste the key. Fake or public data only.
 
