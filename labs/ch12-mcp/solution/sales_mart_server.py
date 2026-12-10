@@ -20,7 +20,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer          # the official MCP Python SDK (v2)
 
 HERE = Path(__file__).resolve().parent.parent
 DB = HERE / ".state" / "sales_mart.db"
@@ -29,7 +29,7 @@ ALLOWED = {"sales", "products", "stores"}
 MAX_ROWS = 200
 MAX_SECONDS = 5
 
-mcp = FastMCP("chai-chips-sales-mart", log_level="WARNING")
+mcp = MCPServer("chai-chips-sales-mart", log_level="WARNING")
 
 
 def audit(tool: str, args: dict, ok: bool, detail: str) -> None:

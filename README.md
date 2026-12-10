@@ -43,7 +43,7 @@ Tool versions are pinned in `requirements.txt` as chapters add them. **When the 
 | 8 | `langchain`, `langchain-openai`, `langgraph` |
 | 9–10 | `langgraph-checkpoint-sqlite` |
 | 11 | `qdrant-client`, `rank-bm25`; Ollama model `nomic-embed-text`; optional Docker (`docker compose --profile vector up`) |
-| 12 | `mcp`, `langchain-mcp-adapters` |
+| 12 | `langchain[mcp]` (brings `mcp` and `fastmcp`) |
 | 13 | `duckdb`, `polars`, `pyarrow`, `requests` |
 | 14 | Nothing new |
 | 15 | Apache Airflow 3 in its own environment (WSL2 on Windows) |

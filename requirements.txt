@@ -29,9 +29,9 @@ langgraph-checkpoint-sqlite>=3.1,<4
 qdrant-client>=1.20,<2
 rank-bm25>=0.2.2,<0.3
 
-# Chapter 12: Model Context Protocol
-mcp>=1.30,<2
-langchain-mcp-adapters>=0.3,<0.4
+# Chapter 12: Model Context Protocol (install with: pip install "langchain[mcp]")
+mcp>=2.3,<3
+fastmcp>=4.2,<5
 
 # Chapter 13: the data toolkit
 duckdb>=2.0,<3

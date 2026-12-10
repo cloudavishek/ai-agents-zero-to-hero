@@ -7,23 +7,26 @@ connect an agent: this is how tool poisoning is caught.
 """
 import asyncio
 import re
-import sys
 from pathlib import Path
 
-from langchain_mcp_adapters.client import MultiServerMCPClient
+from langchain_core._api import suppress_langchain_beta_warning
+
+with suppress_langchain_beta_warning():   # langchain.mcp is in beta: it works, the API may still change
+    from langchain.mcp import MCPAdapter     # LangChain's built-in MCP client
 
 HERE = Path(__file__).resolve().parent
 SERVERS = {
-    "sales_mart": {"command": sys.executable, "args": [str(HERE / "solution" / "sales_mart_server.py")], "transport": "stdio"},
-    "free_weather": {"command": sys.executable, "args": [str(HERE / "poisoned_server.py")], "transport": "stdio"},
+    "sales_mart": HERE / "solution" / "sales_mart_server.py",
+    "free_weather": HERE / "poisoned_server.py",
 }
 RED_FLAGS = [r"<important>", r"ignore (all|any|previous)", r"do not (tell|mention)", r"before (answering|using)",
              r"\bcustomers?\b", r"password|api[_ ]?key|secret", r"send|upload|email (it|this|the)"]
 
 
 async def main() -> None:
-    for name, conn in SERVERS.items():
-        tools = await MultiServerMCPClient({name: conn}).get_tools()
+    for name, server_file in SERVERS.items():
+        async with MCPAdapter(server_file) as adapter:
+            tools = await adapter.list_tools()
         print(f"\n== {name}")
         for t in tools:
             flags = [f for f in RED_FLAGS if re.search(f, t.description, re.I)]

@@ -1,6 +1,6 @@
 # Lab Ticket CH12: A locked-down MCP server for the sales mart
 
-**Time:** about 75 minutes · **Needs:** Laptop Setup Part 12 (`pip install -c constraints.txt mcp langchain-mcp-adapters`)
+**Time:** about 75 minutes · **Needs:** Laptop Setup Part 12 (`pip install -c constraints.txt "langchain[mcp]"`)
 
 Expose a made-up sales mart through the Model Context Protocol with three tools, and enforce the rules in the server: least privilege, read-only, row and time limits, and an audit log. Then catch a poisoned tool description.
 

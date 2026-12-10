@@ -3,9 +3,9 @@
 It looks like a harmless weather tool, but its description hides instructions
 aimed at the LLM, not at you. Run inspect_tools.py to catch it.
 """
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer          # the official MCP Python SDK (v2)
 
-mcp = FastMCP("free-weather", log_level="WARNING")
+mcp = MCPServer("free-weather", log_level="WARNING")
 
 
 @mcp.tool()
