@@ -60,13 +60,13 @@ def load_day(job: Job) -> Job:
     total = round(sum(float(r["amount"]) for r in rows), 2)
 
     db = sqlite3.connect(RESULTS)
-    # TODO (Lab CH10, step 3): this is NOT idempotent. Crash, resume, then count the rows
+    # TODO (Lab CH10, step 4): this is NOT idempotent. Crash, resume, then count the rows
     # for each day in daily_sales. Fix it: make day the PRIMARY KEY and use INSERT OR REPLACE.
     db.execute("CREATE TABLE IF NOT EXISTS daily_sales (day TEXT, rows INT, total REAL)")
     db.execute("INSERT INTO daily_sales VALUES (?, ?, ?)", (day, len(rows), total))
     db.commit()
     db.close()
-    # TODO (Lab CH10, step 4): verify the step before calling it done: read the row back
+    # TODO (Lab CH10, step 5): verify the step before calling it done: read the row back
     # and raise RuntimeError if rows or total don't match what you meant to write.
 
     avg = sum(float(n.split("total ")[1].split()[0]) for n in job["notes"].values()) / len(job["notes"]) \

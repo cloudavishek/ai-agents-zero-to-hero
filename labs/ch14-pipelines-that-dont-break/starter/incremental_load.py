@@ -54,7 +54,7 @@ def run(now: str) -> None:
 
     # 2. Upsert from the landed file, so a rerun uses exactly the same input.
     before = con.execute("SELECT COUNT(*) FROM orders").fetchone()[0]
-    # TODO (Lab CH14, step 3): this plain INSERT fails on the second run (duplicate key)
+    # TODO (Lab CH14, step 2): this plain INSERT fails on the second run (duplicate key)
     # and can't apply refunds. Make it an upsert: ON CONFLICT (order_id) DO UPDATE SET ...
     con.execute(f"""
         INSERT INTO orders

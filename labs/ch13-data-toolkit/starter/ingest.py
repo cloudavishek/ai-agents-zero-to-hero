@@ -16,7 +16,7 @@ LAKE = Path(__file__).resolve().parent.parent / "lake" / "raw" / "orders"
 
 
 def fetch_pages(since: str = "", until: str = "", page_size: int = 100) -> Iterator[list[dict]]:
-    """TODO (Lab CH13, step 2): a generator that yields one page of orders at a time.
+    """TODO (Lab CH13, step 3): a generator that yields one page of orders at a time.
     Start at page 1; call requests.get(API, params={...}, timeout=10); yield body["orders"];
     move to body["next_page"] and stop when it is None."""
     raise NotImplementedError("Write fetch_pages() - see the TODO above")
