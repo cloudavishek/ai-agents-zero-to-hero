@@ -25,7 +25,7 @@ Each chapter's Laptop Setup installs only what that chapter needs, always with `
 | Folder | What's in it |
 | --- | --- |
 | `labs/chNN-*/` | One lab per chapter: `README.md` (the Lab Ticket), `starter/` to type into, `solution/` to check against |
-| `setup/` | The step-by-step Laptop Setup guide, every part, for Windows, macOS and Linux |
+| `setup/` | The step-by-step Laptop Setup guide, one section per chapter, for Windows, macOS and Linux |
 | `projects/` | Starter folders for the ten projects in Chapter 30 |
 
 ## Versions

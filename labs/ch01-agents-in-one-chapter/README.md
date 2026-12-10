@@ -1,6 +1,6 @@
 # Lab CH01: Yantra's first shift
 
-**Time:** 45 min · **Setup:** [Part 1](../../setup/README.md#part-1-python-git-vs-code-and-the-repo) · **Model:** none
+**Time:** 45 min · **Setup:** [Chapter 1](../../setup/README.md#chapter-1-python-git-vs-code-and-the-repo) · **Model:** none
 
 Run everything from the repo root, with `(.venv)` in the prompt.
 

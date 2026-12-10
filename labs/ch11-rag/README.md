@@ -1,6 +1,6 @@
 # Lab Ticket CH11: Ask the employee handbook
 
-**Time:** about 75 minutes · **Needs:** Laptop Setup Part 11 (`pip install -c constraints.txt qdrant-client rank-bm25`, `ollama pull nomic-embed-text`)
+**Time:** about 75 minutes · **Needs:** setup Chapter 11 (`pip install -c constraints.txt qdrant-client rank-bm25`, `ollama pull nomic-embed-text`)
 
 Chunk a made-up employee handbook, embed it locally, store it in Qdrant, search by meaning and by words (hybrid), and answer with citations. Then let an agent decide what to search for.
 

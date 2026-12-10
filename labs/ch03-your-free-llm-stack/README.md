@@ -1,6 +1,6 @@
 # Lab CH03: Give Yantra a brain
 
-**Time:** 60 min · **Setup:** [Part 3](../../setup/README.md#part-3-the-openai-library-and-your-env-file) · **Model:** `qwen3:4b-instruct` or a free API
+**Time:** 60 min · **Setup:** [Chapter 3](../../setup/README.md#chapter-3-the-openai-library-and-your-env-file) · **Model:** `qwen3:4b-instruct` or a free API
 
 ```bash
 cd labs/ch03-your-free-llm-stack
@@ -68,6 +68,6 @@ Run `git status`. `.env` must not be listed.
 | Error | Fix |
 | --- | --- |
 | Connection refused | Start Ollama |
-| `No module named 'openai'` | Activate `.venv`, redo Setup Part 3 |
+| `No module named 'openai'` | Activate `.venv`, redo setup Chapter 3 |
 | `401` | Check the key in `.env` (no quotes) |
 | Lots of `oops` | Rerun, or try `qwen3:8b`. Chapter 4 fixes this |

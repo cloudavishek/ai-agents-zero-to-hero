@@ -1,6 +1,6 @@
 # Lab Ticket CH15: The 6 a.m. pipeline
 
-**Time:** about 75 minutes · **Needs:** Laptop Setup Part 15, the Chapter 13 supplier API running, and labs 14, 16 and 17
+**Time:** about 75 minutes · **Needs:** setup Chapter 15, the Chapter 13 supplier API running, and labs 14, 16 and 17
 
 `dags/six_am_pipeline.py` runs at 06:00 India time: wait for the API → incremental load (ch14) → quality gate (ch17) → `dbt build` (ch16) → daily report, which publishes the asset `chai_chips/gold/fct_daily_sales`.
 

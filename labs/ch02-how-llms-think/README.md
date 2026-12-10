@@ -1,6 +1,6 @@
 # Lab CH02: Look inside the brain
 
-**Time:** 45 min · **Setup:** [Part 2](../../setup/README.md#part-2-ollama-and-your-first-local-model) · **Model:** `qwen3:4b-instruct`
+**Time:** 45 min · **Setup:** [Chapter 2](../../setup/README.md#chapter-2-ollama-and-your-first-local-model) · **Model:** `qwen3:4b-instruct`
 
 ```bash
 cd labs/ch02-how-llms-think

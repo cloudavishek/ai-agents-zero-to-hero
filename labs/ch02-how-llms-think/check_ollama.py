@@ -1,4 +1,4 @@
-"""Laptop Setup Part 2 check: is Ollama running, and is your model downloaded?
+"""Setup check for Chapter 2: is Ollama running, and is your model downloaded?
 
     python labs/ch02-how-llms-think/check_ollama.py
 """

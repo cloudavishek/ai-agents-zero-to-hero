@@ -1,6 +1,6 @@
 # Lab Ticket CH27: See inside Yantra
 
-**Time:** about 60 minutes · **Needs:** lab 20 working, your LLM `.env`. Optional: Docker (Laptop Setup Part 27) for Prometheus, Grafana and Phoenix
+**Time:** about 60 minutes · **Needs:** lab 20 working, your LLM `.env`. Optional: Docker (setup Chapter 27) for Prometheus, Grafana and Phoenix
 
 `solution/observed_agent.py` instruments the Chapter 20 agent *without changing its code*: an OpenTelemetry trace per question with a span per graph step and per LLM call (GenAI semantic conventions: `gen_ai.request.model`, `gen_ai.usage.input_tokens`...), Prometheus metrics (questions, latency, tokens, estimated cost), and a lakehouse freshness SLA.
 

@@ -1,6 +1,6 @@
 # Lab Ticket CH05: Fail politely
 
-**Time:** about 60 minutes · **Needs:** Laptop Setup Parts 1–5: `pip install -c constraints.txt tenacity "litellm[proxy]"` and `LITELLM_MASTER_KEY` in `.env`
+**Time:** about 60 minutes · **Needs:** setup Chapters 1–5: `pip install -c constraints.txt tenacity "litellm[proxy]"` and `LITELLM_MASTER_KEY` in `.env`
 
 Put every model call behind one gateway with retries, a backup model and one key to guard. Then switch Ollama off and watch Yantra carry on.
 

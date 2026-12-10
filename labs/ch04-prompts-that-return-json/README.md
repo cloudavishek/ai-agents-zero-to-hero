@@ -1,6 +1,6 @@
 # Lab CH04: Sixty emails, zero retyping
 
-**Time:** 75 min · **Setup:** [Part 4](../../setup/README.md#part-4-pydantic-and-instructor) · **Model:** `qwen3:4b-instruct` or a free API
+**Time:** 75 min · **Setup:** [Chapter 4](../../setup/README.md#chapter-4-pydantic-and-instructor) · **Model:** `qwen3:4b-instruct` or a free API
 
 ```bash
 cd labs/ch04-prompts-that-return-json
@@ -108,6 +108,6 @@ Email `06` tries to give the model orders. Did it work at Level 1? At Level 3?
 
 | Error | Fix |
 | --- | --- |
-| `No module named 'instructor'` | Redo Setup Part 4 |
+| `No module named 'instructor'` | Redo setup Chapter 4 |
 | `can't open file 'score.py'` | From `starter/`, use `../score.py` |
 | `ValidationError` stops the run | That email failed 3 times; count it as a miss |

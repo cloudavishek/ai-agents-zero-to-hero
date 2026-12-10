@@ -1,6 +1,6 @@
 # Lab Ticket CH10: The job that survives a reboot
 
-**Time:** about 60 minutes · **Needs:** Laptop Setup Parts 1–9; nothing new
+**Time:** about 60 minutes · **Needs:** setup Chapters 1–9; nothing new
 
 A week-long backfill as a LangGraph graph: a plan of small steps, a checkpoint after every step, resume after a crash, idempotent writes, a check on each step, and an approval gate before publishing.
 
