@@ -16,11 +16,11 @@ Do the parts in order. Windows commands are for PowerShell (VS Code's default te
 
 ### 1.1 Python 3.12+
 
-- **Windows:** installer from python.org/downloads. **Tick "Add python.exe to PATH"**. Or `winget install Python.Python.3.12`
+- **Windows:** installer from python.org/downloads. **Check "Add python.exe to PATH"**. Or `winget install Python.Python.3.12`
 - **macOS:** installer from python.org/downloads, or `brew install python@3.12`
 - **Linux:** `sudo apt install -y python3 python3-venv python3-pip`
 
-> 📸 *Windows installer with "Add python.exe to PATH" ticked.*
+> 📸 *Windows installer with "Add python.exe to PATH" checked.*
 
 Check in a new terminal: `python --version` (macOS/Linux: `python3 --version`).
 
