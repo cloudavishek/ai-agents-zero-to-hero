@@ -45,10 +45,14 @@ def remember(user: str, fact: str) -> None:
         db.commit()
 
 
-def forget(user: str, memory_id: int) -> bool:
-    gone = db.execute("DELETE FROM memories WHERE user = ? AND id = ?", (user, memory_id)).rowcount
+def forget(user: str, number: int) -> bool:
+    """Forget the memory shown as `number` in /memories (1, 2, 3... for this customer)."""
+    rows = recall(user)
+    if not 1 <= number <= len(rows):
+        return False
+    db.execute("DELETE FROM memories WHERE id = ?", (rows[number - 1][0],))
     db.commit()
-    return gone > 0
+    return True
 
 
 class Facts(BaseModel):
@@ -117,7 +121,7 @@ def say(app, user: str, thread: str, text: str) -> str:
 def command(user: str, line: str) -> str | None:
     if line == "/memories":
         rows = recall(user)
-        return "\n".join(f"  {i}: {f}" for i, f in rows) or "  (I don't remember anything about you.)"
+        return "\n".join(f"  {n}: {f}" for n, (_, f) in enumerate(rows, 1)) or "  (I don't remember anything about you.)"
     if line.startswith("/forget "):
         return "  Forgotten." if forget(user, int(line.split()[1])) else "  No memory with that number."
     return None
@@ -133,6 +137,9 @@ if __name__ == "__main__":
         app = build(saver)
         thread = str(uuid.uuid4())
         if args.demo:
+            args.user = "demo"                                    # never touches a real customer's memories
+            db.execute("DELETE FROM memories WHERE user = ?", (args.user,))
+            db.commit()
             script = ["Hi! Please call me Priya. My usual is a masala chai with oat milk, less sugar.",
                       "Thanks, that's all for today.", "/new", "Morning! The usual, please.",
                       "/memories", "/forget 1", "/memories"]

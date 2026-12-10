@@ -59,7 +59,7 @@ def build_graph(checkpointer):
         return {"messages": [model.invoke([SYSTEM] + state["messages"])]}
 
     graph = StateGraph(MessagesState)
-    # TODO (Lab CH08, step 2): draw Yantra's loop as a graph.
+    # TODO (Lab CH08, step 1): draw Yantra's loop as a graph.
     #   - add an "agent" node (the function above) and a "tools" node: ToolNode(tools)
     #   - START -> "agent"
     #   - "agent" -> tools_condition  (goes to "tools" if the model asked for tools, else END)

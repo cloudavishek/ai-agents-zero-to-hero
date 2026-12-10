@@ -15,7 +15,7 @@ model_list:
       timeout: 30
       rpm: 25                                # stay under Groq's free limit (about 30 a minute)
 
-  - model_name: yantra-brain-backup-2        # Lab step 3: a second, different provider
+  - model_name: yantra-brain-backup-2        # Lab step 6: a second, different provider
     litellm_params:
       model: gemini/gemini-flash-latest      # check AI Studio for current model names
       api_key: os.environ/GEMINI_API_KEY
@@ -31,7 +31,7 @@ router_settings:
 
 litellm_settings:
   drop_params: true
-  cache: true                                # Lab step 4: identical requests answered from memory
+  cache: true                                # Lab step 7: identical requests answered from memory
   cache_params:
     type: local                              # in-memory; Redis in production (Chapter 28)
     ttl: 600                                 # forget cached answers after 10 minutes

@@ -1,33 +1,118 @@
-# Lab Ticket CH06: Yantra gets a toolbelt
+# Lab CH06: Yantra gets a toolbelt
 
-**Time:** about 60 minutes · **Needs:** Parts 1–5 of the laptop setup; nothing new to install
-
-Yantra stops pretending and gets real tools over a small pretend platform: logs, incoming files, a mappings config and a run status file. The model chooses tools with native **tool calling**; your code checks every call before it runs.
+**Time:** 60 min · **Setup:** [Chapter 6](../../setup/README.md#chapter-6-tools) (nothing new) · **Model:** `qwen3:4b-instruct` or a free API
 
 ```bash
 cd labs/ch06-giving-yantra-hands
 ```
 
-## Tasks
+Every run starts from the same broken night: `platform_seed/` is copied to `.state/`.
 
-1. **Look at what the model sees.** `python try_tools.py`. Read the JSON schema for one tool, then the results of good and bad calls (unknown tool, too many rows, a path trick).
-2. **Read the toolbelt.** Open `platform_tools.py`. Find the allowlist in `read_log`, the limits in `PreviewArgs`, and the `risk="write"` tools.
-3. **Handle tool calls.** In `starter/yantra_hands.py`, finish the TODO so tool results go back to the model. Run it and approve the two write tools when asked.
-4. **Say no.** Run `python solution/yantra_hands.py --approve none`. Does Yantra stop and explain?
-5. **Add a tool.** Add `count_rows(file)` (read risk, allowlisted file names). Ask Yantra to check the row count before rerunning.
-6. **Security checklist:** what can each tool touch? Which need approval? Where are secrets? What gets printed (your trace)?
+## 1. What the model sees
+
+```bash
+python try_tools.py
+```
+
+No model needed. You see one tool exactly as it's sent, then good and bad calls:
+
+```text
+read_log({"task": "../../.env"})
+  -> ERROR: read_log failed: unknown task '../../.env'. Known tasks: extract_orders, load_sales, build_dashboard
+
+preview_file({"file": "sales_2026_12_06.csv", "rows": 500})
+  -> ERROR: bad arguments for preview_file: rows: Input should be less than or equal to 20
+```
+
+Bad calls come back as text, not crashes.
+
+## 2. Read the toolbelt
+
+Open `platform_tools.py` and find:
+
+1. The allowlist in `read_log`
+2. The row limit in `PreviewArgs`
+3. The two tools that need approval
+
+<details><summary>Answer</summary>
+
+1. `if task not in _runs()`: only known task names, never a file path.
+2. `rows: int = Field(3, ge=1, le=20)`
+3. `add_column_mapping` and `rerun_task` (`risk="write"`)
+</details>
+
+## 3. Finish the loop
+
+In `starter/yantra_hands.py`, finish the TODO so tool results go back to the model. Then:
+
+```bash
+python starter/yantra_hands.py
+```
+
+Approve both write tools when asked. Expect: list failed tasks → read the log → preview the file → map `promo_code` → rerun `load_sales` → success.
+
+<details><summary>Answer</summary>
+
+```python
+messages.append(reply.model_dump(exclude_none=True))    # keep the request in the history
+for call in reply.tool_calls:
+    name, raw = call.function.name, call.function.arguments
+    print(f"[{step}] Yantra calls {name}({raw})")
+    result = dispatch(name, raw, approve)
+    print("    -> " + result.replace("\n", "\n       "))
+    messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
+```
+</details>
+
+## 4. Say no
+
+```bash
+python solution/yantra_hands.py --approve none
+```
+
+Each write tool returns `DENIED: ...`. Yantra should explain what it wanted to do, then stop.
+
+## 5. Add a tool
+
+Add `count_rows(file)` to `platform_tools.py`: read risk, incoming files only. Then ask Yantra to check the row count before rerunning.
+
+<details><summary>Answer</summary>
+
+```python
+class FileArgs(BaseModel):
+    file: str = Field(description="File name in the incoming folder, e.g. 'sales_2026_12_06.csv'")
+
+
+def count_rows(file: str) -> str:
+    """Count the data rows in a file waiting in the incoming folder."""
+    allowed = {p.name for p in (STATE / "incoming").glob("*.csv")}
+    if file not in allowed:
+        raise ValueError(f"no such incoming file '{file}'. Files: {', '.join(sorted(allowed))}")
+    with open(STATE / "incoming" / file, newline="") as f:
+        return f"{sum(1 for _ in f) - 1} data rows"
+```
+
+And in the `TOOLS` list:
+
+```python
+    Tool(name="count_rows", func=count_rows, args=FileArgs),
+```
+</details>
+
+## 6. Security check
+
+For each tool: what can it touch? Does it need approval? What gets printed?
 
 ## Done when
 
-Yantra fixes the night with approval, stops cleanly when refused, and every bad call in `try_tools.py` comes back as text instead of a crash.
+- [ ] Yantra fixes the night with your approval
+- [ ] With `--approve none`, it stops and explains
+- [ ] Every bad call in `try_tools.py` comes back as text
 
-## Files
+## Troubleshooting
 
-| File | Purpose |
+| Error | Fix |
 | --- | --- |
-| `platform_tools.py` | The toolbelt: argument models, functions, risk levels, schemas, safe `dispatch()` |
-| `platform_seed/` | The broken night (copied to `.state/` on every run, so you can repeat it) |
-| `try_tools.py` | Calls the tools directly, no LLM |
-| `starter/`, `solution/yantra_hands.py` | The tool-calling loop in plain Python |
-
-Chapters 8 and 10 reuse `platform_tools.py`.
+| `NotImplementedError: Handle reply.tool_calls` | Step 3 isn't finished |
+| The model answers without calling any tool | Small models sometimes skip tools: run again, or try `qwen3:8b` or a free API |
+| `ERROR: bad arguments` in a loop | The model keeps guessing wrong: read the message it got; the step limit stops it |
