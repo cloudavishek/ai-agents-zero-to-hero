@@ -91,7 +91,7 @@ code .
 python -m pip install --upgrade pip
 ```
 
-> 📸 *Select Interpreter showing `.venv`.*
+![Select Interpreter with .venv selected (Windows)](img/p1-interpreter-venv-win.png)
 
 ### 1.6 Check
 
