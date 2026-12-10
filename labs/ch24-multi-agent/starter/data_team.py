@@ -98,13 +98,13 @@ def supervisor(s: Team) -> Team:
     return {"handoffs": s.get("handoffs", 0) + 1}
 
 
-# TODO 1: map each stage to the worker who goes next (None means "nothing happened yet").
+# TODO 1 (Lab CH24, step 2): map each stage to the worker who goes next (None means "nothing happened yet").
 #         stages: planned, built, tested_ok, tested_fail, changes, approved (-> END)
 NEXT = {None: "planner"}
 
 
 def route(s: Team) -> str:
-    # TODO 2: look up NEXT[stage]; stop (END) when handoffs > BUDGET, or when the
+    # TODO 2 (Lab CH24, step 2): look up NEXT[stage]; stop (END) when handoffs > BUDGET, or when the
     #         builder is next but tries >= ch22.MAX_TRIES. Print the decision.
     raise NotImplementedError
 

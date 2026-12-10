@@ -28,6 +28,10 @@ def check_sql(sql: str) -> str:
         if isinstance(node, (exp.Insert, exp.Update, exp.Delete, exp.Drop, exp.Create, exp.Command)):
             raise Rejected("Only reading is allowed.")
     ctes = {c.alias_or_name for c in tree.find_all(exp.CTE)}
+    for cte in tree.find_all(exp.CTE):              # WITH customers AS (SELECT * FROM customers)
+        for t in cte.this.find_all(exp.Table):      # would hide a real table behind a CTE name
+            if t.name == cte.alias_or_name:
+                raise Rejected(f"CTE '{t.name}' may not hide a table with the same name.")
     for table in tree.find_all(exp.Table):
         if not table.name:                          # FROM read_csv('/etc/passwd') and friends
             raise Rejected("Table functions (read_csv, read_parquet, ...) are not allowed.")

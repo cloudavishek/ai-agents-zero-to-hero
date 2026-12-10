@@ -18,6 +18,7 @@ def test_allows_reads(sql):
     ("select email from customers", "not allowed"),
     ("select * from read_csv('/etc/passwd')", "Table functions"),
     ("copy stores to 'x.csv'", "Only SELECT"),
+    ("with customers as (select * from customers) select * from customers", "may not hide"),
 ])
 def test_blocks_the_bad_stuff(sql, why):
     with pytest.raises(Rejected, match=why):

@@ -29,5 +29,6 @@ def check_sql(sql: str) -> str:
             raise Rejected("Only reading is allowed.")
     # TODO 1: reject any table that is not in ALLOWED_TABLES (CTE names are fine)
     #         hint: tree.find_all(exp.Table), exp.CTE; table functions have table.name == ""
+    #         careful: WITH customers AS (SELECT * FROM customers) hides a real table behind a CTE name
     # TODO 2: if there is no LIMIT, add one: tree = tree.limit(MAX_ROWS)
     return tree.sql(dialect="duckdb")

@@ -1,4 +1,4 @@
-"""STARTER. Add your own sneaky SQL from Chapter 20, step 3, as tests.
+"""STARTER. Add your own sneaky SQL from Chapter 20, step 4, as tests.
 
 Run: pytest -q starter   (from labs/ch25-evals)
 """

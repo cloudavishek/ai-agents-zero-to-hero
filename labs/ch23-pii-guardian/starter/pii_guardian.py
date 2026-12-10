@@ -151,4 +151,4 @@ if __name__ == "__main__":
         seen = ", ".join(f"{k} {v:.0%}" for k, v in d["pii_share"].items()) or "-"
         print(f"{d['column']:15} {seen:28} {d['action']:7} {d['decided_by']}")
     print("\nSafe sample:", con.sql("select * from customers_safe_starter limit 2").fetchall())
-    print("Wrote customers_safe, .state/catalog_tags.yml and .state/pii_audit.jsonl")
+    print("Wrote customers_safe_starter, .state/starter_catalog_tags.yml and .state/pii_audit.jsonl")
