@@ -38,17 +38,24 @@ class Team(TypedDict, total=False):
     handoffs: int
 
 
-def llm_json(system: str, user: str) -> dict:
-    raw = client().chat.completions.create(
-        model=MODEL, temperature=0,
-        messages=[{"role": "system", "content": system}, {"role": "user", "content": user}]).choices[0].message.content
-    return json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
+def llm_json(system: str, user: str, attempts: int = 3) -> dict:
+    messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+    for _ in range(attempts):
+        raw = client().chat.completions.create(model=MODEL, temperature=0, messages=messages).choices[0].message.content
+        try:
+            return json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
+        except (AttributeError, ValueError) as e:          # no {...}, or broken JSON: ask again
+            print(f"  reply was not valid JSON ({e}); asking again")
+            messages += [{"role": "assistant", "content": raw},
+                         {"role": "user", "content": "That was not valid JSON. Reply with JSON only."}]
+    raise SystemExit(f"No usable reply after {attempts} tries. Try again, or a bigger model.")
 
 
 # ---------- the workers ----------
 def planner(s: Team) -> Team:
     plan = llm_json(
-        "You plan data work for a dbt project. Turn the ticket into a short plan. Reply with JSON only: "
+        f"You plan data work for a dbt project. Models and their columns: {ch22.MODELS}. Use only these "
+        "column names in the grain. Turn the ticket into a short plan. Reply with JSON only: "
         '{"model_name": "fct_...", "grain": ["column", ...], "steps": ["..."], "acceptance": ["..."]}',
         s["ticket"])
     ch22.setup({"ticket_id": s["ticket_id"]})               # fresh sandbox + branch
@@ -60,6 +67,8 @@ def builder(s: Team) -> Team:
     notes = f"\n\nPlan: {json.dumps(s['plan'])}"
     if s.get("review", {}).get("problems"):
         notes += "\nReviewer asked for: " + "; ".join(s["review"]["problems"])
+    if s.get("checks"):
+        notes += "\nTester found: " + "; ".join(s["checks"])
     out = ch22.write({**s, "ticket": s["ticket"] + notes, "log": s.get("log", "")})
     return {**out, "log": "", "checks": [], "review": {}, "stage": "built"}
 
@@ -70,9 +79,13 @@ def tester(s: Team) -> Team:
     if not out["log"]:                                       # dbt passed: now check the data itself
         name, grain = s["model"]["model_name"], s["plan"]["grain"]
         con = duckdb.connect(str(ch22.WORK.parent / "dev.duckdb"), read_only=True)
-        dupes = con.execute(f"select count(*) from (select {', '.join(grain)} from {name} "
-                        f"group by all having count(*) > 1)").fetchone()[0]
         rows = con.execute(f"select count(*) from {name}").fetchone()[0]
+        try:
+            dupes = con.execute(f"select count(*) from (select {', '.join(grain)} from {name} "
+                                f"group by all having count(*) > 1)").fetchone()[0]
+        except duckdb.Error as e:                            # e.g. the plan's grain names a missing column
+            dupes = 0
+            checks.append(f"grain {grain} does not match the model's columns: {str(e).splitlines()[0]}")
         con.close()
         if dupes:
             checks.append(f"{dupes} duplicate rows for grain {grain}")

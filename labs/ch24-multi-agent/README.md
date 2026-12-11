@@ -116,3 +116,4 @@ Which worker can write files? Which only read? Could text inside the SQL (a comm
 | `KeyError` in `route()` | A stage is missing from `NEXT` |
 | `NotImplementedError` | Step 2 isn't finished |
 | It loops until the budget runs out | The reviewer keeps asking for changes: read its `problems`, or try a bigger model |
+| `reply was not valid JSON; asking again` | Normal with a small model. It asks up to 3 times, then stops: run it again or try a bigger model |

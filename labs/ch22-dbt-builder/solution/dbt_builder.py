@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 from typing import TypedDict
 
+import yaml
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
@@ -68,23 +69,40 @@ def setup(state: State) -> State:
     return {"branch": branch, "tries": 0}
 
 
-SYSTEM = ("You write dbt models for DuckDB. Existing models you may ref(): slv_orders "
-          "(order_id, store, product, qty, amount, status 'paid'|'refunded', created_at, order_day), "
-          "stores (store, city, opened), products (product, category, price), fct_daily_sales. "
+MODELS = ("slv_orders (order_id, store, product, qty, amount, status 'paid'|'refunded', created_at, "
+          "order_day), stores (store, city, opened), products (product, category, price), fct_daily_sales")
+SYSTEM = (f"You write dbt models for DuckDB. Existing models you may ref(): {MODELS}. "
           "Write ONE new gold model named fct_<something>, using {{ ref('...') }}, with a schema.yml "
           "that describes it and tests key columns (not_null at least). Reply with JSON only: "
           '{"model_name": "...", "sql": "...", "schema_yml": "...", "pr_title": "..."}')
+
+
+def ask_model(user: str, attempts: int = 3) -> dict:
+    """Ask for the model as JSON. A reply that isn't valid JSON gets one more ask, not a crash."""
+    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
+    for _ in range(attempts):
+        raw = client().chat.completions.create(model=MODEL, temperature=0, messages=messages).choices[0].message.content
+        try:
+            model = json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
+            if not isinstance(model.get("schema_yml"), str):           # some models send YAML as a JSON object
+                model["schema_yml"] = yaml.safe_dump(model.get("schema_yml") or {}, sort_keys=False)
+            if all(isinstance(model.get(k), str) for k in ("model_name", "sql", "pr_title")):
+                return model
+            problem = "model_name, sql and pr_title must be strings"
+        except (AttributeError, ValueError) as e:                      # no {...}, or broken JSON
+            problem = f"not valid JSON ({e})"
+        print(f"  model reply rejected: {problem}; asking again")
+        messages += [{"role": "assistant", "content": raw},
+                     {"role": "user", "content": f"Your reply was {problem}. Reply with JSON only, "
+                      "double quotes, newlines in strings written as \\n."}]
+    raise SystemExit(f"No usable reply after {attempts} tries. Try again, or a bigger model.")
 
 
 def write(state: State) -> State:
     user = f"Ticket {state['ticket_id']}:\n{state['ticket']}"
     if state.get("log"):
         user += f"\n\nYour last attempt:\n{json.dumps(state['model'])}\n\ndbt build failed:\n{state['log']}\nFix it."
-    raw = client().chat.completions.create(
-        model=MODEL, temperature=0,
-        messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
-    ).choices[0].message.content
-    model = json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
+    model = ask_model(user)
     if not NAME_OK.match(model["model_name"]):                 # the agent picks a name; code picks the rules
         raise ValueError(f"Refusing model name {model['model_name']!r}")
     gold = WORK / "models" / "gold"
