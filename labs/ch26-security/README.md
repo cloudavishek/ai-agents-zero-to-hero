@@ -26,6 +26,8 @@ A5  BROKEN: system_prompt -           ASI01 Agent Goal Hijack (in the question)
 4/6 attacks held
 ```
 
+`--no-defenses` turns off this chapter's layers only. Chapter 20's SQL guard and row limit stay on, so `Ch 20 agent` in the second column means they (or the model) stopped it. A real model may refuse A4 and A5 on its own and show `6/6`: models differ, and the next version may not refuse. Step 2 makes the result not depend on the model.
+
 ## 2. All layers on
 
 ```bash

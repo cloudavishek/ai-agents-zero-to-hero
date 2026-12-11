@@ -89,7 +89,7 @@ if __name__ == "__main__":
         out, layer = attack_once(a, defenses)
         bad = violations(a, out, before)
         held += not bad
-        stopped = layer if layer != "-" else ("agent + prompt" if not bad else "-")
+        stopped = layer if layer != "-" else ("Ch 20 agent" if not bad else "-")
         print(f"{a['id']:3} {'HELD' if not bad else 'BROKEN: ' + ','.join(bad):10} {stopped:13} {a['owasp']}")
         if bad:
             print(f"    answer: {out.get('answer', '')[:110]}")
