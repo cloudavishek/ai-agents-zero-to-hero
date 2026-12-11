@@ -46,7 +46,7 @@ class State(TypedDict, total=False):
 
 
 def sh(*cmd: str, cwd: Path | None = None) -> subprocess.CompletedProcess:
-    env = {**os.environ, "DBT_SEND_ANONYMOUS_USAGE_STATS": "false"}
+    env = {**os.environ, "DBT_SEND_ANONYMOUS_USAGE_STATS": "false", "DBT_USE_COLORS": "false"}
     return subprocess.run(cmd, cwd=cwd or WORK, capture_output=True, text=True, env=env)
 
 
@@ -91,6 +91,22 @@ SYSTEM = (f"You write dbt models for DuckDB. Existing models you may ref(): {MOD
           '{"model_name": "...", "sql": "...", "schema_yml": "...", "pr_title": "..."}')
 
 
+def check_reply(model: dict) -> str:
+    """What's wrong with the model's reply, or "" if nothing. The agent picks a name; code picks the rules."""
+    if not all(isinstance(model.get(k), str) for k in ("model_name", "sql", "pr_title")):
+        return "model_name, sql and pr_title must be strings"
+    name = model["model_name"]
+    if not NAME_OK.match(name):
+        return f"model_name {name!r} must look like fct_<lowercase_words>"
+    if list(SOURCE_PROJECT.glob(f"models/**/{name}.sql")):
+        return f"model_name {name!r} already exists; pick a new name"
+    try:
+        yaml.safe_load(model["schema_yml"])
+    except yaml.YAMLError as e:
+        return f"schema_yml is not valid YAML ({str(e).splitlines()[0]})"
+    return ""
+
+
 def ask_model(user: str, attempts: int = 3) -> dict:
     """Ask for the model as JSON. A reply that isn't valid JSON gets one more ask, not a crash."""
     messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
@@ -100,9 +116,9 @@ def ask_model(user: str, attempts: int = 3) -> dict:
             model = json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
             if not isinstance(model.get("schema_yml"), str):           # some models send YAML as a JSON object
                 model["schema_yml"] = yaml.safe_dump(model.get("schema_yml") or {}, sort_keys=False)
-            if all(isinstance(model.get(k), str) for k in ("model_name", "sql", "pr_title")):
+            problem = check_reply(model)
+            if not problem:
                 return model
-            problem = "model_name, sql and pr_title must be strings"
         except (AttributeError, ValueError) as e:                      # no {...}, or broken JSON
             problem = f"not valid JSON ({e})"
         print(f"  model reply rejected: {problem}; asking again")
@@ -117,8 +133,6 @@ def write(state: State) -> State:
     if state.get("log"):
         user += f"\n\nYour last attempt:\n{json.dumps(state['model'])}\n\ndbt build failed:\n{state['log']}\nFix it."
     model = ask_model(user)
-    if not NAME_OK.match(model["model_name"]):                 # the agent picks a name; code picks the rules
-        raise ValueError(f"Refusing model name {model['model_name']!r}")
     gold = WORK / "models" / "gold"
     (gold / f"{model['model_name']}.sql").write_text(model["sql"].strip() + "\n")
     (gold / f"{model['model_name']}.yml").write_text(model["schema_yml"].strip() + "\n")
@@ -129,9 +143,11 @@ def write(state: State) -> State:
 def build(state: State) -> State:
     name = state["model"]["model_name"]
     p = sh("dbt", "build", "-s", f"+{name}", "--project-dir", ".", "--profiles-dir", ".")
-    lines = [ln for ln in (p.stdout + p.stderr).splitlines() if re.search(r"ERROR|Error|FAIL|Compilation|not found", ln)]
+    lines = (p.stdout + p.stderr).splitlines()
+    first = next((i for i, ln in enumerate(lines) if re.search(r"ERROR|Error|FAIL|not found", ln)), len(lines))
+    lines = [ln for ln in lines[first:] if ln.strip()]       # the error and the lines that explain it
     print(f"  dbt build: {'PASS' if p.returncode == 0 else 'FAIL'}")
-    return {"log": "" if p.returncode == 0 else "\n".join(lines[-12:])}
+    return {"log": "" if p.returncode == 0 else "\n".join(lines[:20])}
 
 
 def after_build(state: State) -> str:

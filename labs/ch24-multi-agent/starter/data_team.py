@@ -55,7 +55,8 @@ def llm_json(system: str, user: str, attempts: int = 3) -> dict:
 def planner(s: Team) -> Team:
     plan = llm_json(
         f"You plan data work for a dbt project. Models and their columns: {ch22.MODELS}. Use only these "
-        "column names in the grain. Turn the ticket into a short plan. Reply with JSON only: "
+        "column names in the grain. model_name must be NEW (not one of those models). "
+        "Turn the ticket into a short plan. Reply with JSON only: "
         '{"model_name": "fct_...", "grain": ["column", ...], "steps": ["..."], "acceptance": ["..."]}',
         s["ticket"])
     ch22.setup({"ticket_id": s["ticket_id"]})               # fresh sandbox + branch
@@ -64,7 +65,7 @@ def planner(s: Team) -> Team:
 
 
 def builder(s: Team) -> Team:
-    notes = f"\n\nPlan: {json.dumps(s['plan'])}"
+    notes = f"\n\nPlan (use its model_name): {json.dumps(s['plan'])}"
     if s.get("review", {}).get("problems"):
         notes += "\nReviewer asked for: " + "; ".join(s["review"]["problems"])
     if s.get("checks"):
