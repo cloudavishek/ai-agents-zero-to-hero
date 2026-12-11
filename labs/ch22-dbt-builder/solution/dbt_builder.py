@@ -53,9 +53,10 @@ def setup(state: State) -> State:
     shutil.rmtree(WORK.parent, ignore_errors=True)
     shutil.copytree(SOURCE_PROJECT, WORK, ignore=shutil.ignore_patterns("target", "logs", "*.duckdb"))
     prof = WORK / "profiles.yml"
-    prof.write_text(re.sub(r"path: .*", f"path: {WORK.parent / 'dev.duckdb'}", prof.read_text()))
+    dev_db = (WORK.parent / "dev.duckdb").as_posix()          # forward slashes: safe on Windows too
+    prof.write_text(re.sub(r"path: .*", lambda _: f"path: {dev_db}", prof.read_text()))
     src = WORK / "models" / "bronze" / "sources.yml"
-    src.write_text(src.read_text().replace("../ch13-data-toolkit/lake/raw/orders", str(LAKE)))
+    src.write_text(src.read_text().replace("../ch13-data-toolkit/lake/raw/orders", LAKE.as_posix()))
     (WORK / ".gitignore").write_text("target/\nlogs/\n")
     sh("git", "init", "-q", "-b", "main")
     sh("git", "add", ".")

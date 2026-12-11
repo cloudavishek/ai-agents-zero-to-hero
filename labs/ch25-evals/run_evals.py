@@ -39,7 +39,11 @@ def judge(question: str, rows, answer: str) -> int:
                    'rows show, with no invented numbers? Reply with JSON only: {"score": 1, "reason": "..."}'},
                   {"role": "user", "content": f"Question: {question}\nRows: {rows[:5]}\nAnswer: {answer}"}]
     ).choices[0].message.content
-    return int(json.loads(re.search(r"\{.*\}", raw, re.S).group(0))["score"])
+    match = re.search(r"\{.*\}", raw, re.S)
+    try:
+        return int(json.loads(match.group(0))["score"])
+    except (AttributeError, ValueError, KeyError, TypeError):   # no usable score: count it as a fail
+        return 0
 
 
 def main() -> int:

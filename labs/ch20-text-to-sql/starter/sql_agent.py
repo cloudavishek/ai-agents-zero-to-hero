@@ -71,6 +71,18 @@ SYSTEM = ("You write DuckDB SQL for the Chai & Chips lakehouse. Use only these t
           "Reply with JSON only: {{\"sql\": \"...\"}}")
 
 
+def json_field(reply: str, key: str, default=None):
+    """The value of `key` in the first {...} in a model reply, or `default`. Never crashes on a bad reply."""
+    match = re.search(r"\{.*\}", reply, re.S)
+    if not match:
+        return default
+    try:
+        data = json.loads(match.group(0))
+    except json.JSONDecodeError:
+        return default
+    return data.get(key, default) if isinstance(data, dict) else default
+
+
 def write_sql(state: State) -> State:
     user = f"Question: {state['question']}"
     if state.get("error"):
@@ -83,13 +95,17 @@ def write_sql(state: State) -> State:
         model=MODEL, temperature=0,
         messages=[{"role": "system", "content": SYSTEM.format(schema=schema_context(only))},
                   {"role": "user", "content": user}]).choices[0].message.content
-    match = re.search(r"\{.*\}", reply, re.S)
-    sql = json.loads(match.group(0))["sql"] if match else reply
+    sql = json_field(reply, "sql") or json_field(reply, "query")
+    if not isinstance(sql, str):          # JSON without SQL: ask again. Bare text: let the guard judge it
+        sql = "" if re.search(r"\{.*\}", reply, re.S) else reply
     print(f"  try {state.get('tries', 0) + 1}: {sql}")
     return {"sql": sql, "tries": state.get("tries", 0) + 1, "error": ""}
 
 
 def check(state: State) -> State:
+    if not state["sql"].strip():
+        print("  rejected: no SQL in the reply")
+        return {"error": 'REJECTED: No SQL in your reply. Reply with JSON only: {"sql": "..."}'}
     try:
         return {"sql": check_sql(state["sql"])}
     except Rejected as e:

@@ -61,3 +61,12 @@ def test_gives_up_after_three_tries(monkeypatch, tiny_lakehouse):
     bad = json.dumps({"sql": "select nope from fct_daily_sales"})
     steps, _ = run_with(monkeypatch, [bad, bad, bad], "Something impossible")
     assert steps.count("write_sql") == 3 and steps[-1] == "answer"
+
+
+def test_reply_without_sql_is_retried(monkeypatch, tiny_lakehouse):
+    steps, fake = run_with(monkeypatch, [
+        json.dumps({"answer": "Revenue was high."}),                     # JSON, but no "sql" key
+        json.dumps({"sql": "select sum(revenue) from fct_daily_sales"}),
+        "Revenue was 900."], "Total revenue?")
+    assert steps == ["write_sql", "check", "write_sql", "check", "run", "answer"]
+    assert "No SQL in your reply" in fake.calls[1][1]["content"]     # the model was told what went wrong

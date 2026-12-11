@@ -22,7 +22,7 @@ cd labs/ch25-evals
 pytest -q tests
 ```
 
-Expect `13 passed` in about a second. No model is called. `.github/workflows/labs-ci.yml` runs this on every push.
+Expect `14 passed` in about a second. No model is called. `.github/workflows/labs-ci.yml` runs this on every push.
 
 ## 2. Level 3: the golden set
 

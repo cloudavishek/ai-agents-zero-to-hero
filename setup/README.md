@@ -433,7 +433,8 @@ pip install -c constraints.txt presidio-analyzer presidio-anonymizer faker
 python -m spacy download en_core_web_sm       # about 15 MB
 cd labs/ch23-pii-guardian
 python make_customers.py
-cd solution && python pii_guardian.py
+cd solution
+python pii_guardian.py
 ```
 
 ### Chapter 24: Multi-agent team

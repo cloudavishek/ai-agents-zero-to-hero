@@ -91,7 +91,12 @@ def propose(found: dict, engine, anonymizer) -> dict:
         model=MODEL, temperature=0,
         messages=[{"role": "system", "content": SYSTEM},
                   {"role": "user", "content": json.dumps(brief, indent=1)}]).choices[0].message.content
-    return json.loads(re.search(r"\{.*\}", raw, re.S).group(0))["columns"]
+    match = re.search(r"\{.*\}", raw, re.S)
+    try:
+        columns = json.loads(match.group(0))["columns"]
+    except (AttributeError, ValueError, KeyError, TypeError):
+        columns = {}                  # no usable proposal: the floor decides every column
+    return columns if isinstance(columns, dict) else {}
 
 
 # ---------- 3. Floor: code has the last word ----------
