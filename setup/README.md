@@ -508,16 +508,16 @@ Windows: `winget install Docker.DockerDesktop Kubernetes.kind Kubernetes.kubectl
 
 ### Chapter 29: Capstone
 
-Nothing new.
-
-```bash
-cd labs/ch29-capstone
-python run_capstone.py
-```
+Nothing new. The capstone runs labs 13–28, so do each of those at least once first. To run it: [lab 29](../labs/ch29-capstone/README.md).
 
 ### Chapter 30: Your project
 
-```bash
-cd projects/p08-document-intake
-python starter.py
-```
+Nothing new for most projects. Some have an optional service, started from the repo root (needs Docker, [Chapter 28](#chapter-28-ship-it)):
+
+| Project | Optional service | Start | Stop |
+| --- | --- | --- | --- |
+| p01, p09 | Qdrant server | `docker compose --profile vector up -d` | `docker compose --profile vector down` |
+| p10 | Prometheus + Grafana | `docker compose --profile observability up -d` | `docker compose --profile observability down` |
+| p03 | Marquez (lineage) | its own compose file, from marquezproject.ai | |
+
+Without them, each starter still runs (Qdrant runs inside Python). To run a project: [projects/README.md](../projects/README.md).

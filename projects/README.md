@@ -17,4 +17,21 @@ Each folder has a one-page brief (`README.md`), fake sample data, a `starter.py`
 
 **Start with Project 8** if you're new: its starter already extracts, validates, loads and routes invoices to a review queue.
 
+## Before you start
+
+- Do the labs in the project's **Builds on** column first.
+- Setup: nothing new ([Chapter 30](../setup/README.md#chapter-30-your-project) lists the optional services).
+- Your model running (`ollama serve`, or a free API in `.env`).
+
+## Run a project
+
+From the repo root, with `.venv` active:
+
+```bash
+cd projects/p08-document-intake
+python starter.py
+```
+
+Swap `p08-document-intake` for your project's folder. Then follow its `README.md`: run the starter, read it, then the four steps.
+
 All sample data is fake (made by hand or with Faker). Never commit real company or personal data to a portfolio repo.

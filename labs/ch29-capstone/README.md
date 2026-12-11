@@ -2,7 +2,7 @@
 
 **Time:** an afternoon · **Setup:** [Chapter 29](../../setup/README.md#chapter-29-capstone) (nothing new) · **Model:** your real model
 
-Needs every lab from 13 to 28 done at least once, and the supplier API running (lab 13).
+Needs every lab from 13 to 28 done at least once, and your model running. `run_capstone.py` starts the supplier API (lab 13) itself if it isn't running.
 
 ```bash
 cd labs/ch29-capstone
