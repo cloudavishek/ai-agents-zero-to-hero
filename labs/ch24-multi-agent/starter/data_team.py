@@ -54,8 +54,10 @@ def llm_json(system: str, user: str, attempts: int = 3) -> dict:
 # ---------- the workers ----------
 def planner(s: Team) -> Team:
     plan = llm_json(
-        f"You plan data work for a dbt project. Models and their columns: {ch22.MODELS}. Use only these "
-        "column names in the grain. model_name must be NEW (not one of those models). "
+        f"You plan data work for a dbt project. Models and their columns: {ch22.MODELS}. "
+        "The grain is the columns that make one row of the NEW model unique. Keep existing names exactly "
+        "(store, not store_id); a new column is fine when the ticket needs one (weekly: week_start). "
+        "model_name must be NEW (not one of those models). "
         "Turn the ticket into a short plan. Reply with JSON only: "
         '{"model_name": "fct_...", "grain": ["column", ...], "steps": ["..."], "acceptance": ["..."]}',
         s["ticket"])
