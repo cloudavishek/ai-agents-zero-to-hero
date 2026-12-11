@@ -2,7 +2,7 @@
 
 *A Free-Stack Guide to Building and Shipping AI Agents · Zero to Hero in 12 Weeks*
 
-Companion code for the book by **Avi Chowdhury**. Every chapter has a hands-on lab; everything runs on free LLMs (local with Ollama, or free APIs).
+Companion code for the book by **Avishek Chowdhury**. Every chapter has a hands-on lab; everything runs on free LLMs (local with Ollama, or free APIs).
 
 *Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
 
