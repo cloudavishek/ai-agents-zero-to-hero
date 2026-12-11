@@ -12,6 +12,7 @@ import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 from pathlib import Path
@@ -49,9 +50,22 @@ def sh(*cmd: str, cwd: Path | None = None) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, cwd=cwd or WORK, capture_output=True, text=True, env=env)
 
 
+def wipe(path: Path) -> None:
+    """Delete a folder. On Windows, git's files are read-only: make them writable, then retry."""
+    def writable_then_retry(func, p, _exc):
+        os.chmod(p, stat.S_IWRITE)
+        func(p)
+    if path.exists():
+        try:
+            shutil.rmtree(path, onexc=writable_then_retry)
+        except PermissionError as e:
+            raise SystemExit(f"Can't delete {path}: {e}. Close anything using it (a terminal "
+                             "or VS Code window inside it, a DuckDB viewer), then run again.")
+
+
 def setup(state: State) -> State:
     """A fresh sandbox: copy of the project, its own dev DB, a git repo and a branch."""
-    shutil.rmtree(WORK.parent, ignore_errors=True)
+    wipe(WORK.parent)
     shutil.copytree(SOURCE_PROJECT, WORK, ignore=shutil.ignore_patterns("target", "logs", "*.duckdb"))
     prof = WORK / "profiles.yml"
     dev_db = (WORK.parent / "dev.duckdb").as_posix()          # forward slashes: safe on Windows too
