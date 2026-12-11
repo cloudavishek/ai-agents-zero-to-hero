@@ -31,6 +31,8 @@ The note is also saved to `../.state/incident_note.md`. Is the root cause the *f
 <details><summary>Answer</summary>
 
 The first: the supplier's rename (the gate saw it at E8/E9). The loudest error, dbt's `Binder Error`, is only a symptom.
+
+A small model often names the `Binder Error` anyway, with high confidence, and the note still passes `check()`. That's why the doctor drafts for a human and never fixes anything itself.
 </details>
 
 ## 2. Finish the starter
