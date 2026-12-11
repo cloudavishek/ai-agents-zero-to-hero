@@ -2,6 +2,8 @@
 
 **Time:** 45 min · **Setup:** [Chapter 14](../../setup/README.md#chapter-14-pipelines-that-dont-break) (nothing new) · **Model:** none
 
+**[Keep running](../../setup/README.md#what-to-keep-running):** supplier API
+
 *Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
 
 Needs the Chapter 13 supplier API running in terminal 2.

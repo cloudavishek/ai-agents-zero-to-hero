@@ -2,6 +2,8 @@
 
 **Time:** an afternoon · **Setup:** [Chapter 29](../../setup/README.md#chapter-29-capstone) (nothing new) · **Model:** your real model
 
+**[Keep running](../../setup/README.md#what-to-keep-running):** Ollama · gateway (if used). `run_capstone.py` starts the supplier API itself. Step 4 also needs Airflow and the supplier API.
+
 *Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
 
 Needs every lab from 13 to 28 done at least once, and your model running. `run_capstone.py` starts the supplier API (lab 13) itself if it isn't running.

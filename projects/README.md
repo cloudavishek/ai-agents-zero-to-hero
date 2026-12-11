@@ -23,7 +23,7 @@ Each folder has a one-page brief (`README.md`), fake sample data, a `starter.py`
 
 - Do the labs in the project's **Builds on** column first.
 - Setup: nothing new ([Chapter 30](../setup/README.md#chapter-30-your-project) lists the optional services).
-- Your model running (`ollama serve`, or a free API in `.env`).
+- **Keep running:** Ollama (or a free API in `.env`) · the gateway if `.env` points to it. Project 3's step 3 also needs Airflow ([what to keep running](../setup/README.md#what-to-keep-running)).
 
 ## Run a project
 

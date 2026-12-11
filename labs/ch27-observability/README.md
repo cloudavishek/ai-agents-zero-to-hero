@@ -2,6 +2,8 @@
 
 **Time:** 60 min · **Setup:** [Chapter 27](../../setup/README.md#chapter-27-observability) · **Model:** `qwen3:4b-instruct` or a free API
 
+**[Keep running](../../setup/README.md#what-to-keep-running):** Ollama · gateway (if used)
+
 *Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
 
 Needs lab 20 working. Docker is optional (step 5).

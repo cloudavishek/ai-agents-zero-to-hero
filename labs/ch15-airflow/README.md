@@ -2,6 +2,8 @@
 
 **Time:** 75 min · **Setup:** [Chapter 15](../../setup/README.md#chapter-15-apache-airflow) · **Model:** none
 
+**[Keep running](../../setup/README.md#what-to-keep-running):** supplier API · Airflow (you start it in this lab)
+
 *Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
 
 Needs: the supplier API running (lab 13), and labs 14, 16 and 17 done once.

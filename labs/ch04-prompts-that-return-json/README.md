@@ -2,6 +2,8 @@
 
 **Time:** 75 min · **Setup:** [Chapter 4](../../setup/README.md#chapter-4-pydantic-and-instructor) · **Model:** `qwen3:4b-instruct` or a free API
 
+**[Keep running](../../setup/README.md#what-to-keep-running):** Ollama
+
 *Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
 
 ```bash

@@ -2,6 +2,8 @@
 
 **Time:** 2–3 hours, in four stops · **Setup:** [Chapter 28](../../setup/README.md#chapter-28-ship-it) · **Model:** `qwen3:4b-instruct` or a free API
 
+**[Keep running](../../setup/README.md#what-to-keep-running):** Ollama · gateway (if used)
+
 *Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
 
 Needs labs 16, 20 and 26. Stops 2–4 need Docker; stops 3–4 also need kind, kubectl and Helm; Terraform is optional.

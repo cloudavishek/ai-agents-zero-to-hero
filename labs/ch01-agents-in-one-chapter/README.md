@@ -2,6 +2,8 @@
 
 **Time:** 45 min · **Setup:** [Chapter 1](../../setup/README.md#chapter-1-python-git-vs-code-and-the-repo) · **Model:** none
 
+**[Keep running](../../setup/README.md#what-to-keep-running):** nothing
+
 *Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
 
 Run everything from the repo root, with `(.venv)` in the prompt.

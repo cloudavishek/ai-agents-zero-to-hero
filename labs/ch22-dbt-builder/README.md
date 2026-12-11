@@ -2,6 +2,8 @@
 
 **Time:** 75 min · **Setup:** [Chapter 22](../../setup/README.md#chapter-22-dbt-builder) (nothing new) · **Model:** `qwen3:4b-instruct` or a free API
 
+**[Keep running](../../setup/README.md#what-to-keep-running):** Ollama · gateway (if used)
+
 *Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
 
 Needs the Chapter 13 lake, dbt (Chapter 16) and `git`.

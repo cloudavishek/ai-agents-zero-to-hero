@@ -2,6 +2,8 @@
 
 **Time:** 60 min · **Setup:** [Chapter 23](../../setup/README.md#chapter-23-pii-guardian) · **Model:** `qwen3:4b-instruct` or a free API
 
+**[Keep running](../../setup/README.md#what-to-keep-running):** Ollama · gateway (if used)
+
 *Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
 
 Find personal data in a fake customer table, tag it, mask it, and keep an audit trail. Presidio finds PII on your laptop. The model only **proposes** a tag and action per column, and only sees masked samples like `<EMAIL_ADDRESS>`. Code has the last word: if the detector found PII, "keep" is overruled.

@@ -27,6 +27,8 @@ Copy `labs/ch21-pipeline-doctor/incident/` to `sample_data/incidents/qty-rename/
 
 ## 3. Trigger it from Airflow
 
+Needs Airflow running (setup Chapter 15).
+
 In Chapter 15's DAG, add an `on_failure_callback` that saves the failed task's log and calls the doctor (Chapter 21's Take It to Work box has a sketch).
 
 **Done when:** a failed task produces a note with no human involved.

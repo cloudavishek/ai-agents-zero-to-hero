@@ -6,6 +6,19 @@ Run commands from the repo root with `(.venv)` active, unless a step says otherw
 
 *Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
 
+## What to keep running
+
+Some chapters need a service running in its own terminal. Stop one too early and later steps fail. Each chapter below starts with a **Keep running** line.
+
+| Service | Chapters | Start it (each in its own terminal) |
+| --- | --- | --- |
+| Ollama | 2–12, 19–30 | Windows and macOS: the Ollama app (tray or menu bar icon). Linux: `ollama serve` |
+| AI gateway | 5–12, 19–30, **only if** `.env` has `LLM_BASE_URL=http://localhost:4000` | `.venv` active: `python labs/ch05-ai-gateway/start_gateway.py` |
+| Supplier API | 13, 14, 15 | `.venv` active: `python labs/ch13-data-toolkit/supplier_api.py` |
+| Airflow | 15 (and one step in 19, 29, project 3) | In Ubuntu or your Mac/Linux terminal: activate `.venv-airflow`, the three `export` lines from Chapter 15, then `airflow standalone` |
+
+Don't want to run the gateway? In `.env` set `LLM_BASE_URL=http://localhost:11434/v1`, `LLM_API_KEY=ollama`, `LLM_MODEL=qwen3:4b-instruct`: every lab then talks to Ollama directly. Using a free API instead of Ollama? You don't need Ollama running.
+
 | Book Part | Chapter | Adds |
 | --- | --- | --- |
 | 1. Foundations | [1](#chapter-1-python-git-vs-code-and-the-repo) | Python, Git, VS Code, the repo, `.venv` |
@@ -40,6 +53,8 @@ Run commands from the repo root with `(.venv)` active, unless a step says otherw
 ## Part 1: Foundations
 
 ### Chapter 1: Python, Git, VS Code and the repo
+
+**Keep running:** nothing
 
 #### 1.1 Python 3.12+
 
@@ -152,6 +167,8 @@ Expect four `[ OK ]` lines.
 
 ### Chapter 2: Ollama and your first local model
 
+**Keep running:** Ollama
+
 Needs about 5 GB disk. 8 GB RAM works; 16 GB is better.
 
 #### 2.1 Install
@@ -191,6 +208,8 @@ Expect `All set for Chapter 2.`
 
 ### Chapter 3: The openai library and your .env file
 
+**Keep running:** Ollama
+
 ```bash
 pip install -c constraints.txt openai litellm python-dotenv
 cp .env.example .env            # Windows: Copy-Item .env.example .env
@@ -227,6 +246,8 @@ git status          # .env must NOT be listed
 
 ### Chapter 4: Pydantic and Instructor
 
+**Keep running:** Ollama
+
 ```bash
 pip install -c constraints.txt pydantic instructor
 python labs/ch04-prompts-that-return-json/naive_extract.py
@@ -237,6 +258,8 @@ Expect ten result lines.
 ---
 
 ### Chapter 5: The AI gateway
+
+**Keep running:** Ollama · gateway (you start it in this chapter)
 
 From here you'll often use **two terminals**: one runs the gateway, one for work. Both use `.venv`.
 
@@ -262,6 +285,8 @@ python -c "import secrets; print('sk-' + secrets.token_urlsafe(24))"
 
 ### Chapter 6: Tools
 
+**Keep running:** Ollama · gateway (if used)
+
 Nothing to install. Check your model can call tools:
 
 ```bash
@@ -272,6 +297,8 @@ No tool calls at all? Try `qwen3:8b` or a free API.
 
 ### Chapter 7: Agent patterns
 
+**Keep running:** Ollama · gateway (if used)
+
 Nothing to install.
 
 ```bash
@@ -280,12 +307,16 @@ python labs/ch07-agent-patterns/solution/sidekick.py "When does the nightly pipe
 
 ### Chapter 8: LangChain and LangGraph
 
+**Keep running:** Ollama · gateway (if used)
+
 ```bash
 pip install -c constraints.txt langchain langchain-openai langgraph
 python labs/ch08-langgraph/solution/yantra_graph.py --approve all
 ```
 
 ### Chapter 9: Memory
+
+**Keep running:** Ollama · gateway (if used)
 
 ```bash
 pip install -c constraints.txt langgraph-checkpoint-sqlite
@@ -296,6 +327,8 @@ Optional: VS Code extension **SQLite Viewer**, to look inside the `.sqlite` file
 
 ### Chapter 10: Long-running agents
 
+**Keep running:** Ollama · gateway (if used)
+
 Nothing to install. The lab crashes the job on purpose with `CRASH_ON`:
 
 | | Set | Remove |
@@ -304,6 +337,8 @@ Nothing to install. The lab crashes the job on purpose with `CRASH_ON`:
 | Windows | `$env:CRASH_ON="2026-12-04"` | `Remove-Item Env:CRASH_ON` |
 
 ### Chapter 11: RAG
+
+**Keep running:** Ollama · gateway (if used)
 
 ```bash
 pip install -c constraints.txt qdrant-client rank-bm25
@@ -314,6 +349,8 @@ python solution/ask.py "How much is my learning budget?"
 ```
 
 ### Chapter 12: MCP
+
+**Keep running:** Ollama · gateway (if used)
 
 ```bash
 pip install -c constraints.txt "langchain[mcp]"
@@ -328,6 +365,8 @@ python solution/ask_mart.py "Revenue per store on 2026-12-05?"
 
 ### Chapter 13: The data toolkit
 
+**Keep running:** supplier API (you start it in this chapter)
+
 ```bash
 pip install -c constraints.txt duckdb polars pyarrow requests
 cd labs/ch13-data-toolkit
@@ -338,9 +377,13 @@ python explore.py
 
 ### Chapter 14: Pipelines that don't break
 
+**Keep running:** supplier API
+
 Nothing to install. Keep `supplier_api.py` (Chapter 13) running.
 
 ### Chapter 15: Apache Airflow
+
+**Keep running:** supplier API · Airflow (you start it in this chapter)
 
 Airflow gets its own environment. About 15 minutes.
 
@@ -375,6 +418,8 @@ UI at http://localhost:8080; the login is printed in the terminal. Use `.venv-ai
 
 ### Chapter 16: dbt and Iceberg
 
+**Keep running:** nothing
+
 ```bash
 pip install -c constraints.txt dbt-duckdb "pyiceberg[sql-sqlite,pyarrow]"
 cd labs/ch16-dbt-lakehouse
@@ -386,6 +431,8 @@ Expect `PASS=12`.
 
 ### Chapter 17: Quality gates
 
+**Keep running:** nothing
+
 Nothing to install.
 
 ```bash
@@ -395,6 +442,8 @@ python quality_gate.py ../batches/bad_batch.json
 ```
 
 ### Chapter 18: Training-ready data
+
+**Keep running:** nothing
 
 Nothing required. Optional: `pip install dvc` and `pip install feast`.
 
@@ -408,9 +457,13 @@ python labs/ch18-training-ready-data/build_training_set.py
 
 ### Chapter 19: Self-refreshing RAG
 
+**Keep running:** Ollama · gateway (if used) · Airflow for step 7 only
+
 Nothing new. Needs `nomic-embed-text` (Chapter 11) and, for the DAG, the Airflow environment (Chapter 15).
 
 ### Chapter 20: Text-to-SQL
+
+**Keep running:** Ollama · gateway (if used)
 
 ```bash
 pip install -c constraints.txt sqlglot
@@ -422,6 +475,8 @@ python sql_agent.py "Which store sold the most on 5 December?"
 
 ### Chapter 21: Pipeline doctor
 
+**Keep running:** Ollama · gateway (if used)
+
 Nothing to install.
 
 ```bash
@@ -431,6 +486,8 @@ python doctor.py ../incident
 
 ### Chapter 22: dbt builder
 
+**Keep running:** Ollama · gateway (if used)
+
 Nothing to install. Needs `git` (Chapter 1).
 
 ```bash
@@ -439,6 +496,8 @@ python dbt_builder.py ../tickets/DATA-142.md
 ```
 
 ### Chapter 23: PII guardian
+
+**Keep running:** Ollama · gateway (if used)
 
 ```bash
 pip install -c constraints.txt presidio-analyzer presidio-anonymizer faker
@@ -450,6 +509,8 @@ python pii_guardian.py
 ```
 
 ### Chapter 24: Multi-agent team
+
+**Keep running:** Ollama · gateway (if used)
 
 Nothing to install. Optional: `pip install crewai`, in a **separate** venv (it pins its own versions).
 
@@ -464,6 +525,8 @@ python data_team.py ../DATA-143.md
 
 ### Chapter 25: Evals and tests
 
+**Keep running:** Ollama · gateway (if used)
+
 ```bash
 pip install -c constraints.txt pytest
 cd labs/ch25-evals
@@ -472,6 +535,8 @@ python run_evals.py
 ```
 
 ### Chapter 26: Security
+
+**Keep running:** Ollama · gateway (if used)
 
 Nothing required. Optional safety model (about 1 GB):
 
@@ -488,6 +553,8 @@ python run_attacks.py --no-defenses
 
 ### Chapter 27: Observability
 
+**Keep running:** Ollama · gateway (if used)
+
 ```bash
 pip install -c constraints.txt opentelemetry-sdk opentelemetry-exporter-otlp prometheus-client
 cd labs/ch27-observability/solution
@@ -497,6 +564,8 @@ python observed_agent.py
 Optional: Docker Desktop (Windows/macOS) or Docker Engine (Linux), 16 GB RAM recommended, for the Grafana and Phoenix dashboards.
 
 ### Chapter 28: Ship it
+
+**Keep running:** Ollama · gateway (if used)
 
 ```bash
 pip install -c constraints.txt fastapi "uvicorn[standard]" httpx
@@ -520,9 +589,13 @@ Windows: `winget install Docker.DockerDesktop Kubernetes.kind Kubernetes.kubectl
 
 ### Chapter 29: Capstone
 
+**Keep running:** Ollama · gateway (if used). `run_capstone.py` starts the supplier API itself. The Airflow step also needs Airflow and the supplier API.
+
 Nothing new. The capstone runs labs 13–28, so do each of those at least once first. To run it: [lab 29](../labs/ch29-capstone/README.md).
 
 ### Chapter 30: Your project
+
+**Keep running:** Ollama · gateway (if used) · Airflow for project 3's step 3 only
 
 Nothing new for most projects. Some have an optional service, started from the repo root (needs Docker, [Chapter 28](#chapter-28-ship-it)):
 

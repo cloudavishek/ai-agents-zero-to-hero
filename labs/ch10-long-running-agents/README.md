@@ -2,6 +2,8 @@
 
 **Time:** 60 min · **Setup:** [Chapter 10](../../setup/README.md#chapter-10-long-running-agents) (nothing new) · **Model:** `qwen3:4b-instruct` or a free API
 
+**[Keep running](../../setup/README.md#what-to-keep-running):** Ollama · gateway (if used)
+
 *Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
 
 ```bash

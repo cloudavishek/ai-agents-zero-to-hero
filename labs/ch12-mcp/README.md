@@ -2,6 +2,8 @@
 
 **Time:** 75 min · **Setup:** [Chapter 12](../../setup/README.md#chapter-12-mcp) · **Model:** `qwen3:4b-instruct` or a free API
 
+**[Keep running](../../setup/README.md#what-to-keep-running):** Ollama · gateway (if used)
+
 *Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
 
 ```bash

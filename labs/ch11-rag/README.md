@@ -2,6 +2,8 @@
 
 **Time:** 75 min · **Setup:** [Chapter 11](../../setup/README.md#chapter-11-rag) · **Model:** `qwen3:4b-instruct` + `nomic-embed-text`
 
+**[Keep running](../../setup/README.md#what-to-keep-running):** Ollama · gateway (if used)
+
 *Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
 
 ```bash

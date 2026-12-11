@@ -2,6 +2,8 @@
 
 **Time:** 60 min · **Setup:** [Chapter 5](../../setup/README.md#chapter-5-the-ai-gateway) · **Model:** `qwen3:4b-instruct`, plus a free API key for the backup (optional)
 
+**[Keep running](../../setup/README.md#what-to-keep-running):** Ollama · gateway (you start it in this lab)
+
 *Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
 
 You need **two terminals**, both with `(.venv)`, both at the repo root.

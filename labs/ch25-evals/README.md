@@ -2,6 +2,8 @@
 
 **Time:** 75 min · **Setup:** [Chapter 25](../../setup/README.md#chapter-25-evals-and-tests) · **Model:** level 3 only (`qwen3:4b-instruct` or a free API)
 
+**[Keep running](../../setup/README.md#what-to-keep-running):** Ollama · gateway (if used)
+
 *Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
 
 Needs lab 20 working and the Chapter 16 lakehouse.

@@ -2,6 +2,8 @@
 
 **Time:** 75 min · **Setup:** [Chapter 20](../../setup/README.md#chapter-20-text-to-sql) · **Model:** `qwen3:4b-instruct` or a free API
 
+**[Keep running](../../setup/README.md#what-to-keep-running):** Ollama · gateway (if used)
+
 *Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
 
 Needs `lakehouse.duckdb` from Chapter 16 (`dbt build`).
