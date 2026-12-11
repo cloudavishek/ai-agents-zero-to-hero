@@ -2,6 +2,8 @@
 
 **Time:** 60 min · **Setup:** [Chapter 27](../../setup/README.md#chapter-27-observability) · **Model:** `qwen3:4b-instruct` or a free API
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 Needs lab 20 working. Docker is optional (step 5).
 
 `solution/observed_agent.py` instruments the Chapter 20 agent **without changing its code**: a trace per question (a span per graph step and per model call, with GenAI attributes like `gen_ai.usage.input_tokens`), Prometheus metrics, and a freshness check on the lakehouse.

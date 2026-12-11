@@ -2,6 +2,8 @@
 
 **Time:** 45 min · **Setup:** [Chapter 18](../../setup/README.md#chapter-18-training-ready-data) (nothing new) · **Model:** none
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 Needs the Chapter 13 lake. You build a training set for "will this order be refunded?" twice: once with a leaky feature, once point-in-time.
 
 ```bash

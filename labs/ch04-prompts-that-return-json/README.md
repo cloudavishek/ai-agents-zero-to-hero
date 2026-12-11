@@ -2,6 +2,8 @@
 
 **Time:** 75 min · **Setup:** [Chapter 4](../../setup/README.md#chapter-4-pydantic-and-instructor) · **Model:** `qwen3:4b-instruct` or a free API
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 ```bash
 cd labs/ch04-prompts-that-return-json
 ```

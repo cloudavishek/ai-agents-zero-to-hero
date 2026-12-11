@@ -2,6 +2,8 @@
 
 **Difficulty:** Medium · **Builds on:** Chapters 17, 21, 28 · **Time:** four weeks of evenings · **Model:** `qwen3:4b-instruct` or a free API (summary only)
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 Reviews every schema change in a pull request, uses lineage to list what would break, and blocks or approves.
 
 ## 1. Run the starter

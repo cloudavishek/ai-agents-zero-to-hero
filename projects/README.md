@@ -2,6 +2,8 @@
 
 Each folder has a one-page brief (`README.md`), fake sample data, a `starter.py` that runs today, and a `compose.yaml` for any services. Pick one that matches a problem at your own work, build it on free models, and put it in your portfolio.
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 | # | Project | Difficulty | Builds on |
 | --- | --- | --- | --- |
 | 1 | [Enterprise Knowledge Assistant](p01-knowledge-assistant/) | Medium | Ch 11, 19, 26 |

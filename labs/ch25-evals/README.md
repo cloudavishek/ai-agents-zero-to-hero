@@ -2,6 +2,8 @@
 
 **Time:** 75 min · **Setup:** [Chapter 25](../../setup/README.md#chapter-25-evals-and-tests) · **Model:** level 3 only (`qwen3:4b-instruct` or a free API)
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 Needs lab 20 working and the Chapter 16 lakehouse.
 
 Three levels of testing for the Chapter 20 agent:

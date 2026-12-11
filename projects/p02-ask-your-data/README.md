@@ -2,6 +2,8 @@
 
 **Difficulty:** Medium · **Builds on:** Chapters 16, 20, 25 · **Time:** four weeks of evenings · **Model:** `qwen3:4b-instruct` or a free API
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 Takes a plain-English question, writes guarded SQL against gold tables, and returns the SQL, a result table and a chart.
 
 ## 1. Run the starter

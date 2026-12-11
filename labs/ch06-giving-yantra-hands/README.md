@@ -2,6 +2,8 @@
 
 **Time:** 60 min · **Setup:** [Chapter 6](../../setup/README.md#chapter-6-tools) (nothing new) · **Model:** `qwen3:4b-instruct` or a free API
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 ```bash
 cd labs/ch06-giving-yantra-hands
 ```

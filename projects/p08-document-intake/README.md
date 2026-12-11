@@ -2,6 +2,8 @@
 
 **Difficulty:** Easy · **Builds on:** Chapters 4, 14, 25 · **Time:** four weeks of evenings · **Model:** `qwen3:4b-instruct` or a free API
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 Extracts validated fields from invoices, loads good ones into the warehouse, and sends doubtful ones to a human review queue. **The best place to start if you're new.**
 
 ## 1. Run the starter

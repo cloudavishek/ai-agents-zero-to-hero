@@ -2,6 +2,8 @@
 
 **Difficulty:** Medium · **Builds on:** Chapters 20, 27 · **Time:** four weeks of evenings · **Model:** `qwen3:4b-instruct` or a free API
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 Watches warehouse query costs and LLM token spend, spots waste, and recommends fixes with estimated savings.
 
 ## 1. Run the starter

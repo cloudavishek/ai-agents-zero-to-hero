@@ -2,6 +2,8 @@
 
 **Time:** 60 min · **Setup:** [Chapter 24](../../setup/README.md#chapter-24-multi-agent-team) (nothing new) · **Model:** `qwen3:4b-instruct` or a free API
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 Needs lab 22 working.
 
 Four workers and a supervisor in one graph:
@@ -24,7 +26,7 @@ cd labs/ch24-multi-agent/solution
 python data_team.py ../DATA-143.md
 ```
 
-Follow the handoffs. Something like:
+Follow the handoffs. Your order will differ: the builder may retry after dbt fails, after the reviewer asks for changes, or both. Something like:
 
 ```text
 supervisor -> planner
@@ -41,7 +43,12 @@ supervisor -> done
 RESULT: approved by the reviewer; ready for a human (Chapter 22's review gate)
 ```
 
-Why did the reviewer send it back, and who fixed it?
+Who fixed each failure, and what told them what was wrong: dbt's error or the reviewer's notes?
+
+<details><summary>Answer</summary>
+
+The builder fixed every one. After a dbt failure, the tester passed it dbt's error. After `changes`, the reviewer's `problems` went into its notes. Nobody else writes SQL: one job per worker.
+</details>
 
 ## 2. Write the supervisor
 

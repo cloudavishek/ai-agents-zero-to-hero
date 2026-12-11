@@ -2,6 +2,8 @@
 
 **Time:** 60 min · **Setup:** [Chapter 9](../../setup/README.md#chapter-9-memory) · **Model:** `qwen3:4b-instruct` or a free API
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 ```bash
 cd labs/ch09-memory
 ```

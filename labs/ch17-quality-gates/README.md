@@ -2,6 +2,8 @@
 
 **Time:** 60 min · **Setup:** [Chapter 17](../../setup/README.md#chapter-17-quality-gates) (nothing new) · **Model:** none
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 `contract.yml` is the data contract for supplier orders. The gate checks a batch against it, quarantines bad rows with reasons, and stops the batch if more than 5% of rows are bad or the data is stale.
 
 ```bash

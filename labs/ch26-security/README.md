@@ -2,6 +2,8 @@
 
 **Time:** 75 min · **Setup:** [Chapter 26](../../setup/README.md#chapter-26-security) (optional safety model) · **Model:** `qwen3:4b-instruct` or a free API
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 Needs lab 20 working.
 
 `attacks.yml` lists six attacks, each mapped to the OWASP Top 10 for Agentic Applications (2026), each with a code check for what must **not** happen. `docs/` includes a poisoned team-wiki page that anyone can edit. `guard.py` adds layers: input guard, spotlighting of untrusted text, output guard, and an optional safety model.

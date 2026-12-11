@@ -2,6 +2,8 @@
 
 **Time:** 75 min · **Setup:** [Chapter 15](../../setup/README.md#chapter-15-apache-airflow) · **Model:** none
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 Needs: the supplier API running (lab 13), and labs 14, 16 and 17 done once.
 
 `dags/six_am_pipeline.py` runs at 06:00 India time:
@@ -14,7 +16,7 @@ wait_for_api -> load_orders (ch14) -> quality_gate (ch17) -> dbt_build (ch16) ->
 
 ## 1. Install Airflow in its own environment
 
-**Windows:** do everything in this lab inside WSL2 (setup Chapter 15).
+**Windows:** do everything in this lab inside WSL2 (setup Chapter 15). In Ubuntu, your repo is under `/mnt/c/...`, e.g. `cd /mnt/c/Users/you/code/ai-agents-zero-to-hero`. First time only: `sudo apt install -y python3-venv python3-pip`.
 
 From the repo root:
 

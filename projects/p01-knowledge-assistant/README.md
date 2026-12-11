@@ -2,6 +2,8 @@
 
 **Difficulty:** Medium · **Builds on:** Chapters 11, 19, 26 · **Time:** four weeks of evenings · **Model:** `qwen3:4b-instruct` + `nomic-embed-text`
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 Answers staff questions from policies and wikis, with citations. Refreshes its index incrementally, and filters every search by the asker's groups.
 
 ## 1. Run the starter

@@ -2,6 +2,8 @@
 
 **Time:** 75 min · **Setup:** [Chapter 22](../../setup/README.md#chapter-22-dbt-builder) (nothing new) · **Model:** `qwen3:4b-instruct` or a free API
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 Needs the Chapter 13 lake, dbt (Chapter 16) and `git`.
 
 The agent reads a ticket, writes a gold model and its tests, runs `dbt build`, fixes its own errors (up to 3 tries), then **stops for your review** before it commits on its own branch. It works in a sandbox (`.state/work/`): a copy of the Chapter 16 project with its own git repo and dev database. It never pushes.

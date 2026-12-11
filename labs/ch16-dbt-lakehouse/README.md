@@ -2,6 +2,8 @@
 
 **Time:** 75 min · **Setup:** [Chapter 16](../../setup/README.md#chapter-16-dbt-and-iceberg) · **Model:** none
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 Needs the Chapter 13 lake (`../ch13-data-toolkit/lake/`).
 
 ```bash

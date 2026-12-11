@@ -4,9 +4,11 @@
 
 Companion code for the book by **Avi Chowdhury**. Every chapter has a hands-on lab; everything runs on free LLMs (local with Ollama, or free APIs).
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 ## Start here
 
-1. Follow the step-by-step **[Laptop Setup guide](setup/README.md)**, Part 1 (the book's Chapter 1 has the short version).
+1. Follow the step-by-step **[Laptop Setup guide](setup/README.md)**, Chapter 1 (the book's Chapter 1 has the short version).
 2. Check your laptop:
    ```bash
    python labs/ch01-agents-in-one-chapter/check_setup.py

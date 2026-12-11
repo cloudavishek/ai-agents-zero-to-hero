@@ -2,6 +2,8 @@
 
 **Difficulty:** Medium · **Builds on:** Chapters 23, 26 · **Time:** four weeks of evenings · **Model:** `qwen3:4b-instruct` or a free API
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 Finds personal data across tables, masks it, and serves safe synthetic data to dev and QA teams.
 
 ## 1. Run the starter

@@ -2,6 +2,8 @@
 
 **Difficulty:** Medium · **Builds on:** Chapters 8, 12, 26 · **Time:** four weeks of evenings · **Model:** `qwen3:4b-instruct` or a free API
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 Answers customers from a knowledge base, and takes account actions through MCP tools, with human approval for anything risky.
 
 ## 1. Run the starter

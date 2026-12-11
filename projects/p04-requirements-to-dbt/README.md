@@ -2,6 +2,8 @@
 
 **Difficulty:** Hard · **Builds on:** Chapters 16, 22, 25 · **Time:** four weeks of evenings · **Model:** `qwen3:4b-instruct` or a free API
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 Turns a ticket into dbt models with tests and docs, runs them in a sandbox, and opens a pull request for human review.
 
 ## 1. Run the starter

@@ -2,6 +2,8 @@
 
 **Time:** 60 min · **Setup:** [Chapter 3](../../setup/README.md#chapter-3-the-openai-library-and-your-env-file) · **Model:** `qwen3:4b-instruct` or a free API
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 ```bash
 cd labs/ch03-your-free-llm-stack
 ```

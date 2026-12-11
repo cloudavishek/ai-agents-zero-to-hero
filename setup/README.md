@@ -4,6 +4,8 @@ One section per chapter, grouped by the book's six Parts. Do them in order: each
 
 Run commands from the repo root with `(.venv)` active, unless a step says otherwise. Windows commands are for PowerShell (VS Code's default terminal on Windows).
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 | Book Part | Chapter | Adds |
 | --- | --- | --- |
 | 1. Foundations | [1](#chapter-1-python-git-vs-code-and-the-repo) | Python, Git, VS Code, the repo, `.venv` |
@@ -347,6 +349,16 @@ Airflow gets its own environment. About 15 minutes.
 ```powershell
 wsl --install
 ```
+
+**Windows:** in Ubuntu, your Windows drives are under `/mnt`. `C:\Users\you\...\ai-agents-zero-to-hero` is `/mnt/c/Users/you/.../ai-agents-zero-to-hero`, so go there first (use your own path):
+
+```bash
+cd /mnt/c/Users/you/code/ai-agents-zero-to-hero
+sudo apt update
+sudo apt install -y python3-venv python3-pip
+```
+
+Ubuntu has its own Python, so `.venv-airflow` is a Linux environment, separate from your Windows `.venv`.
 
 **All systems** (macOS/Linux terminal, or Ubuntu on Windows), from the repo root:
 

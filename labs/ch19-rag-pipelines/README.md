@@ -2,6 +2,8 @@
 
 **Time:** 60 min · **Setup:** [Chapter 19](../../setup/README.md#chapter-19-self-refreshing-rag) (nothing new) · **Model:** `nomic-embed-text` (and your chat model for `--ask`)
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 Keeps the handbook index fresh: stable chunk IDs, content hashes (only changed chunks are re-embedded), deletes, the embedding model on every chunk, and access rules (`access.yml`).
 
 ```bash

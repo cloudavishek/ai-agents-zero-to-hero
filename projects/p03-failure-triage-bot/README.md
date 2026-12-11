@@ -2,6 +2,8 @@
 
 **Difficulty:** Medium · **Builds on:** Chapters 15, 21, 27 · **Time:** four weeks of evenings · **Model:** `qwen3:4b-instruct` or a free API
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 Picks up Airflow failures, reads logs, dbt results and lineage, finds the likely root cause, and posts an incident note to the team channel.
 
 ## 1. Run the starter

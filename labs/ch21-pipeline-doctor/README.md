@@ -2,6 +2,8 @@
 
 **Time:** 60 min · **Setup:** [Chapter 21](../../setup/README.md#chapter-21-pipeline-doctor) (nothing new) · **Model:** `qwen3:4b-instruct` or a free API
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 At 06:00 on 6 December the pipeline failed. `incident/` holds what the on-call engineer sees: Airflow task logs, dbt's `run_results.json` and lineage events. The doctor gathers evidence in plain code, asks the model for a diagnosis that must cite numbered evidence, checks it, finds the blast radius from lineage, and writes a note. It never changes the pipeline.
 
 ```bash

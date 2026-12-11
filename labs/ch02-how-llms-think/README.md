@@ -2,6 +2,8 @@
 
 **Time:** 45 min · **Setup:** [Chapter 2](../../setup/README.md#chapter-2-ollama-and-your-first-local-model) · **Model:** `qwen3:4b-instruct`
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 ```bash
 cd labs/ch02-how-llms-think
 python check_ollama.py

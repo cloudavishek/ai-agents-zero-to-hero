@@ -2,6 +2,8 @@
 
 **Difficulty:** Hard · **Builds on:** Chapters 14, 22, 24 · **Time:** four weeks of evenings · **Model:** `qwen3:4b-instruct` or a free API (only where sqlglot can't)
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 Reads legacy SQL, rewrites it as dbt models, and proves old and new outputs match row for row.
 
 ## 1. Run the starter

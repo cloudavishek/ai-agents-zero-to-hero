@@ -2,6 +2,8 @@
 
 **Time:** 60 min · **Setup:** [Chapter 13](../../setup/README.md#chapter-13-the-data-toolkit) · **Model:** none
 
+*Tested on Windows. On macOS or Linux and something doesn't work? Email cloudavishek@gmail.com.*
+
 A pretend supplier API serves a week of orders, 100 per page. You fetch every page, save the orders as Parquet (one folder per day), and query them with DuckDB. Every later Part 3 and Part 4 lab reads this lake.
 
 ## 1. Start the API
