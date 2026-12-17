@@ -9,6 +9,7 @@ Companion code for the book by **Avishek Chowdhury**. Every chapter has a hands-
 ## Start here
 
 1. Follow the step-by-step **[Laptop Setup guide](setup/README.md)**, Chapter 1 (the book's Chapter 1 has the short version).
+   Not sure your laptop can run models? The book's Appendix H covers hardware and free APIs.
 2. Check your laptop:
    ```bash
    python labs/ch01-agents-in-one-chapter/check_setup.py

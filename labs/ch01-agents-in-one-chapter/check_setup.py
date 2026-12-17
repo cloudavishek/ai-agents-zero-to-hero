@@ -48,5 +48,5 @@ print()
 if problems == 0:
     print("All good. Yantra is ready for its first shift. Next: python labs/ch01-agents-in-one-chapter/starter/yantra_loop.py")
 else:
-    print(f"{problems} thing(s) to fix. See setup/README.md (Part 1) in the repo.")
+    print(f"{problems} thing(s) to fix. See setup/README.md (Chapter 1) in the repo.")
 sys.exit(1 if problems else 0)
